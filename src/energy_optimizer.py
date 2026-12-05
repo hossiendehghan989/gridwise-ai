@@ -17,6 +17,8 @@ class ForecastResult:
     model: object
     features: list[str]
     metrics: dict[str, float]
+    features: list[str]
+    metrics: dict[str, float]
     predictions: pd.Series
     actual: pd.Series
     train_size: int
@@ -70,6 +72,18 @@ def _metrics(actual: pd.Series, predicted: pd.Series) -> dict[str, float]:
     }
 
 
+def _same_time_previous_day_lag_periods(dates: pd.Series) -> int:
+    """Return the one-day row lag for a regular timestamp cadence."""
+    intervals = pd.Series(pd.to_datetime(dates)).sort_values().diff().dropna()
+    cadence = intervals.median()
+    if pd.isna(cadence) or cadence <= pd.Timedelta(0) or not intervals.eq(cadence).all():
+        raise ValueError("A regular timestamp cadence is required for the daily baseline")
+    periods = pd.Timedelta(days=1) / cadence
+    if not float(periods).is_integer():
+        raise ValueError("The sampling cadence must divide evenly into 24 hours")
+    return int(periods)
+
+
 def train_forecaster(df: pd.DataFrame, test_fraction: float = 0.2) -> ForecastResult:
     """Train the primary model using a chronological holdout."""
     X, y, features = build_features(df)
@@ -104,10 +118,13 @@ def benchmark_models(df: pd.DataFrame, test_fraction: float = 0.2) -> tuple[pd.D
         model.fit(X.iloc[:split], y.iloc[:split])
         pred = pd.Series(model.predict(X.iloc[split:]), index=dates.iloc[split:])
         rows.append({"model": name, **_metrics(actual, pred)})
+    daily_lag_periods = _same_time_previous_day_lag_periods(df["date"])
     raw = df.set_index("date")["Appliances"].loc[dates]
     for name, series in {
         "Naive · previous reading": raw.shift(1).loc[dates.iloc[split:]],
-        "Naive · same hour yesterday": raw.shift(24).loc[dates.iloc[split:]],
+        "Naive · same time previous day": raw.shift(daily_lag_periods).loc[
+            dates.iloc[split:]
+        ],
         "Naive · rolling mean": raw.shift(1).rolling(6).mean().loc[dates.iloc[split:]],
     }.items():
         aligned = series.reindex(actual.index).dropna()
