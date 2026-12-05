@@ -1,11 +1,11 @@
 import numpy as np
 import pandas as pd
 
-from src.energy_optimizer import build_features, optimize_schedule
+from src.energy_optimizer import benchmark_models, build_features, optimize_schedule
 
 
-def sample_frame(n=48):
-    dates = pd.date_range("2016-01-01", periods=n, freq="h")
+def sample_frame(n=48, freq="h"):
+    dates = pd.date_range("2016-01-01", periods=n, freq=freq)
     data = {"date": dates, "Appliances": np.linspace(50, 250, n), "lights": np.ones(n)}
     for i in range(1, 10):
         data[f"T{i}"] = np.full(n, 20.0)
@@ -26,6 +26,25 @@ def test_feature_builder_has_cyclical_time_features():
     assert "dow_cos" in features
     assert "appliances_lag_24" in features
     assert "appliances_roll_6" in features
+
+
+def test_same_time_previous_day_baseline_uses_144_rows_at_ten_minute_cadence():
+    frame = sample_frame(n=300, freq="10min")
+    table, _ = benchmark_models(frame)
+    row = table.loc[table["model"] == "Naive · same time previous day"].iloc[0]
+
+    X, y, _ = build_features(frame)
+    split = int(len(X) * 0.8)
+    holdout_dates = frame.loc[X.index, "date"].iloc[split:]
+    actual = y.iloc[split:].to_numpy()
+    raw = frame.set_index("date")["Appliances"]
+    expected_daily = raw.shift(144).loc[holdout_dates].to_numpy()
+    wrong_four_hour = raw.shift(24).loc[holdout_dates].to_numpy()
+
+    expected_mae = np.mean(np.abs(actual - expected_daily))
+    wrong_four_hour_mae = np.mean(np.abs(actual - wrong_four_hour))
+    assert np.isclose(row["mae_wh"], expected_mae)
+    assert not np.isclose(row["mae_wh"], wrong_four_hour_mae)
 
 
 def test_optimizer_preserves_flexible_energy_and_caps_load():

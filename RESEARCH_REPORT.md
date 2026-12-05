@@ -51,7 +51,7 @@ This design tests whether performance is stable across time rather than dependen
 
 The point-holdout benchmark currently shows that the previous-reading baseline has the best MAE, while Gradient Boosting has the best RMSE and R². This result is scientifically useful rather than embarrassing. It indicates that the supervised model improves the treatment of larger deviations but does not dominate a highly local persistence baseline on every loss function.
 
-At the 10-minute sampling cadence, “same hour yesterday” requires a 144-observation lag (24 × 6). A separate 24-observation feature lag is four hours, not one day.
+At the 10-minute sampling cadence, “same time previous day” requires a 144-observation lag (24 × 60 ÷ 10). The separate 24-observation feature lag is four hours, not one day.
 
 A responsible deployment decision would therefore depend on the operational loss. If every watt-hour of average absolute error has equal value, persistence may be preferred. If large misses create disproportionate peak or procurement risk, the lower RMSE of Gradient Boosting may be more relevant. The choice should be made with a domain-specific cost function, not by reporting the most favorable metric.
 
