@@ -9,9 +9,11 @@
   <img src="https://img.shields.io/badge/status-research%20prototype-F4B942.svg" alt="Research prototype" />
 </p>
 
-**GridWise AI** is an end-to-end energy decision-support system. It combines leakage-aware demand forecasting with constrained optimization to turn a prediction into a practical operating schedule.
+**GridWise AI** is an end-to-end energy decision-support research prototype. It combines leakage-aware demand forecasting with constrained optimization to explore how a prediction can inform an operating schedule.
 
-The project is built for people who want to inspect the full path from **data → model → constraint → decision**. It is a research-grade portfolio implementation using the public UCI Appliances Energy Prediction dataset as a reproducible proxy for building and industrial telemetry.
+The project is built for people who want to inspect the full path from **data → model → constraint → decision**. Its core benchmark uses the public UCI Appliances Energy Prediction dataset as a reproducible residential testbed—not as evidence of performance on other homes, factories, or grid assets.
+
+> **Try the live browser demo:** [GridWise AI on Hugging Face](https://huggingface.co/spaces/hossien1381/gridwise-ai). This separate static Space displays a fixed historical UCI benchmark snapshot from one home in Belgium and runs its schedule optimizer in the browser; it does not train models or provide live inference. It is not the separate WPuQ study described below.
 
 > **Scope note:** this repository is a serious research prototype, not a claim of production readiness. Tariffs, carbon signals, and equipment constraints are illustrative and must be replaced and validated before operational use.
 
@@ -49,12 +51,24 @@ The benchmark uses the final **20% of the time-ordered dataset** as an out-of-sa
 | **Gradient Boosting** | **29.2** | **62.0** | **0.53** | 26.8% |
 | Naive: rolling mean | 34.1 | 75.1 | 0.31 | 28.9% |
 | Extra Trees | 39.4 | 67.7 | 0.44 | 40.9% |
-| Naive: same hour yesterday | 61.0 | 118.4 | -0.71 | 61.9% |
+| Naive: same hour yesterday | 53.4 | 111.7 | -0.52 | 51.0% |
 | Random Forest | 63.1 | 96.1 | -0.13 | 69.8% |
+
+At the dataset's 10-minute cadence, “same hour yesterday” uses a 144-observation lag (24 × 6). The separate 24-observation model feature represents four hours, not one day.
 
 **Scheduling scenario:** the optimizer preserves a **1,200 Wh** flexible-energy budget and reduces the combined demand peak by **100 Wh** under a **300 Wh per-period cap**.
 
 The benchmark is intentionally nuanced: the naive previous-reading baseline has lower MAE, while Gradient Boosting has the best RMSE and R². Model choice depends on the operational cost of different errors—not on a single leaderboard number.
+
+## Separate WPuQ household study
+
+The following results are from a distinct offline evaluation of the official 2019 WPuQ dataset; they are **not** the UCI benchmark above and are not run by the Hugging Face demo. On 34 scoreable homes, the equal-household mean MAE was 130.84 W for XGBoost, 130.91 W for LightGBM, and 143.46 W for persistence. The paired household-bootstrap improvement over persistence was 12.61 W for XGBoost (simultaneous Bonferroni 95% CI: 7.00–16.86 W) and 12.54 W for LightGBM (7.46–16.60 W). The XGBoost–LightGBM contrast was inconclusive: 0.07 W (−0.75–0.76 W).
+
+This study used 20 repeated five-fold household-grouped partitions, two fit seeds, and full refits per fold. It is rolling one-step-ahead with observed histories from held-out homes; it is not cold-start or multi-step forecasting without new observations. Only four homes had PV, both boosted models had negative mean bias, and the result does not establish industrial or broad geographic generalization.
+
+![Paired household-cluster bootstrap MAE gains and simultaneous confidence intervals](research/wpuq-2019-seed-sensitivity/assets/paired-mae-gains.png)
+
+See the [study overview](research/wpuq-2019-seed-sensitivity/README.md), [detailed results](research/wpuq-2019-seed-sensitivity/outputs/v1/RESULTS.md), [protocol](research/wpuq-2019-seed-sensitivity/PROTOCOL.md), [machine-readable outputs](research/wpuq-2019-seed-sensitivity/outputs/v1/), [data/source manifest](research/wpuq-2019-seed-sensitivity/outputs/v1/manifest.json), and [recorded independent study-audit checks](research/wpuq-2019-seed-sensitivity/outputs/v1/verification.json). The published summary script reproduces the aggregate statistics from released per-home metrics, but does not refit the forecasting models.
 
 ## Architecture
 
@@ -148,7 +162,8 @@ Selected observations are documented in [`RESEARCH_REPORT.md`](RESEARCH_REPORT.m
 ├── api.py                         # FastAPI health, quality, and forecast endpoints
 ├── download_data.py               # Reproducible public-data download
 ├── validate.py                    # Benchmark and optimization checks
-├── research_experiment.py        # Walk-forward and sensitivity experiments
+├── research_experiment.py        # UCI walk-forward and sensitivity experiments
+├── research/wpuq-2019-seed-sensitivity/ # Separate WPuQ report, protocol, and audit outputs
 ├── src/
 │   ├── energy_optimizer.py        # Features, models, metrics, and scheduler
 │   └── advanced.py                # Validation, intervals, explainability, robust scheduling

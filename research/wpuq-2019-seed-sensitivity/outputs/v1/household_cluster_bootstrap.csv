@@ -1,0 +1,10 @@
+metric,model,households,point_estimate,ci95_low,ci95_high,bootstrap_replicates,bootstrap_seed,bootstrap_unit
+mae_w,xgboost_pooled_temporal,34,130.84081201,116.33668789,145.98215796,50000,20261205,household; paired methods; home scores first averaged over 20 partitions and 2 fit seeds
+mae_w,lightgbm_pooled_temporal,34,130.91284205,116.39864141,145.96979548,50000,20261205,household; paired methods; home scores first averaged over 20 partitions and 2 fit seeds
+mae_w,persistence,34,143.45574371,127.73528624,159.78834615,50000,20261205,household; paired methods; home scores first averaged over 20 partitions and 2 fit seeds
+rmse_w,xgboost_pooled_temporal,34,306.87034864,275.96458466,339.60031038,50000,20261205,household; paired methods; home scores first averaged over 20 partitions and 2 fit seeds
+rmse_w,lightgbm_pooled_temporal,34,307.90244581,277.08173902,340.44908758,50000,20261205,household; paired methods; home scores first averaged over 20 partitions and 2 fit seeds
+rmse_w,persistence,34,333.79754901,302.04402590,367.46607815,50000,20261205,household; paired methods; home scores first averaged over 20 partitions and 2 fit seeds
+bias_w,xgboost_pooled_temporal,34,-50.79758642,-60.61570258,-41.68097906,50000,20261205,household; paired methods; home scores first averaged over 20 partitions and 2 fit seeds
+bias_w,lightgbm_pooled_temporal,34,-54.43493424,-63.95178170,-45.55740637,50000,20261205,household; paired methods; home scores first averaged over 20 partitions and 2 fit seeds
+bias_w,persistence,34,-0.04837773,-0.10054460,-0.00921190,50000,20261205,household; paired methods; home scores first averaged over 20 partitions and 2 fit seeds

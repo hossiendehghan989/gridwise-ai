@@ -1,0 +1,49 @@
+{
+  "verification_type": "source-study verification record; not release-candidate QA",
+  "source_audit_sha256": "df23c0f4b6e2de833ba887fecdeb512d775c37ea558fa3870be11af48d151710",
+  "source_adversarial_validation_sha256": "50e38ffef4e1d3f33e7820094cfcc57d1a98cde50ee7bb44cd24aa2ac4e41de9",
+  "status": "PASS",
+  "recorded_test_summary": "8 passed in 2.00s",
+  "checks": {
+    "input_hashes": "PASS: 6 manifest input fingerprints and locked WPuQ source hash",
+    "code_and_protocol_hashes": "PASS: 6 source files plus protocol",
+    "protocol_tests": "PASS: 8 tests; source_sha256=4a0eef6fdb7eb7f6a6a9c1c9e61e76297bfc098843618a2788045a74f78cb988",
+    "manifest_output_hashes": "PASS: 15 output files and byte lengths",
+    "adversarial_failure_modes": "PASS: tampered score output and changed resume lock both rejected in disposable copies",
+    "metric_completeness_and_masks": "PASS: 4,080 rows; 34 homes × 20 repeats × 2 seeds × 3 methods; exact shared masks",
+    "fold_integrity": "PASS: 100 partitions; no household leakage; all 37 homes held out once per repeat; PV pattern verified",
+    "refit_checkpoint": "PASS: all 100 new-seed folds and both full model fits per fold recorded",
+    "legacy_and_checkpoint_reconciliation": "PASS: seed 42 matches hash-verified prior rows/masks; new seed matches full fold checkpoint",
+    "summary_recomputation": "PASS: per-home/per-seed, all-seed household, and macro tables recomputed from raw score rows",
+    "bootstrap_reproduction": "PASS: independently reproduced 50,000 household-cluster draws and all reported intervals",
+    "report_consistency": "PASS: MAE/RMSE/bias estimates and CIs plus paired contrast estimates/CIs match the machine-readable tables"
+  },
+  "row_counts": {
+    "combined_per_home_repeat_seed_model": 4080,
+    "new_seed_checkpoint": 2040,
+    "folds": 100,
+    "scoreable_households": 34,
+    "split_universe_households": 37
+  },
+  "reported_limitations": [
+    "Only two fit seeds are compared; seed sensitivity is descriptive and exploratory.",
+    "Twenty repeated partitions reuse the same finite set of WPuQ homes and are not independent samples.",
+    "Household bootstrap intervals are conditional on this dataset, cutoff, protocol, and finite refit design.",
+    "This evaluation is rolling one-step-ahead on observed held-out-home history, not cold-start or multi-step forecasting."
+  ],
+  "adversarial_cases": {
+    "tampered_output_rejected": {
+      "status": "PASS",
+      "expected_failure": "manifest byte-length/hash mismatch",
+      "observed_failure": "Output size mismatch: per_home_per_repeat_per_seed",
+      "completed_model_fits_in_test": null
+    },
+    "mismatched_resume_lock_rejected": {
+      "status": "PASS",
+      "expected_failure": "resume lock mismatch before model fitting",
+      "observed_failure": "Resume refused: code/protocol hashes, inputs, or locked parameters differ",
+      "completed_model_fits_in_test": 0
+    }
+  },
+  "interpretation": "These recorded checks validate the original local study outputs. The release candidate is tested separately; the published summary script recalculates aggregate statistics but does not refit models."
+}
