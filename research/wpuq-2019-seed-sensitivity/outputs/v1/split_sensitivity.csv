@@ -1,0 +1,7 @@
+fit_seed,reference_model,candidate_model,split_repeats,mean_gain_w,sd_across_split_repeats_w,percentile_05_w,percentile_95_w,repeats_with_positive_gain
+42,lightgbm_pooled_temporal,xgboost_pooled_temporal,20,0.14349444,0.27536380,-0.20077148,0.49540632,12
+42,persistence,lightgbm_pooled_temporal,20,12.49614985,0.41730884,11.93760567,13.07777414,20
+42,persistence,xgboost_pooled_temporal,20,12.63964429,0.24063769,12.21563216,12.95852086,20
+20261205,lightgbm_pooled_temporal,xgboost_pooled_temporal,20,0.00056563,0.26021179,-0.32964073,0.34418440,11
+20261205,persistence,lightgbm_pooled_temporal,20,12.58965348,0.41567298,11.95413601,13.12977757,20
+20261205,persistence,xgboost_pooled_temporal,20,12.59021910,0.22438548,12.24318942,12.91410612,20

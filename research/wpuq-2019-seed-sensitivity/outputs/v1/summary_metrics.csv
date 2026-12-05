@@ -1,0 +1,4 @@
+model,households,macro_mean_mae_w,macro_median_mae_w,macro_mean_rmse_w,macro_median_rmse_w,macro_mean_bias_w,macro_median_bias_w
+xgboost_pooled_temporal,34,130.84081201,130.22594218,306.87034864,293.88306958,-50.79758642,-46.64034597
+lightgbm_pooled_temporal,34,130.91284205,130.05361914,307.90244581,294.62282643,-54.43493424,-50.38126692
+persistence,34,143.45574371,143.75359272,333.79754901,326.28681417,-0.04837773,-0.02205727

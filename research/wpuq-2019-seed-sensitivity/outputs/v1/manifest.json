@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "study": "GridWise repeated household-grouped refit seed-sensitivity extension",
+  "source_run_created_utc": "2026-12-05T01:56:20.707791+00:00",
+  "dataset": {
+    "name": "WPuQ v2.0, 2019 15-minute household file",
+    "record_doi": "10.5281/zenodo.5642902",
+    "record_url": "https://doi.org/10.5281/zenodo.5642902",
+    "filename": "2019_data_15min.hdf5",
+    "bytes": 459112136,
+    "md5": "f8971419fa5138c9e69be58a79e2e5a8",
+    "sha256": "6d3a9f5ab6b829b2fe2692d9fc26c6c03b6480d9f5bbae4bc7eec30069f61271",
+    "license": "CC BY 4.0",
+    "redistributed": false
+  },
+  "design": {
+    "panel_households": 37,
+    "scoreable_households": 34,
+    "pv_households": 4,
+    "cutoff_utc": "2019-10-20T00:00:00+00:00",
+    "repeats": 20,
+    "folds_per_repeat": 5,
+    "split_count": 100,
+    "split_seed": 42,
+    "fit_seeds": [
+      42,
+      20261205
+    ],
+    "new_fit_seeds_refit_here": [
+      20261205
+    ],
+    "protocol": "rolling one-step-ahead; held-out-home observed lags including prior test-block observations",
+    "bootstrap": {
+      "method": "paired household cluster percentile bootstrap after averaging each household over 20 partitions and 2 fit-seed settings",
+      "unit": "household",
+      "households": 34,
+      "replicates": 50000,
+      "seed": 20261205,
+      "comparisons": 3,
+      "multiplicity": "Bonferroni simultaneous 95% intervals across the three predeclared paired MAE comparisons",
+      "interpretation": "household-level uncertainty conditional on the finite set of split/seed refits; split and seed spread are descriptive"
+    },
+    "feature_set": [
+      "lag_1_w",
+      "lag_4_w",
+      "lag_96_w",
+      "rolling_4_w",
+      "hour_sin",
+      "hour_cos",
+      "weekday_sin",
+      "weekday_cos",
+      "month",
+      "lag_672_w",
+      "slot_15m_sin",
+      "slot_15m_cos",
+      "day_of_year_sin",
+      "day_of_year_cos",
+      "month_sin",
+      "month_cos"
+    ],
+    "hyperparameter_tuning": false,
+    "learned_preprocessing_or_feature_selection": false
+  },
+  "software_versions": {
+    "python": "3.12.3",
+    "platform": "Linux-6.18.38+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "h5py": "3.16.0",
+    "lightgbm": "4.7.0",
+    "xgboost": "3.4.1"
+  },
+  "source_input_sha256": {
+    "2019_data_15min.hdf5": "6d3a9f5ab6b829b2fe2692d9fc26c6c03b6480d9f5bbae4bc7eec30069f61271",
+    "phase1/competitive_household_metrics_by_household.csv": "c56e5945c24d88b55416987a594a159ec29845d35deac4503084101d1fb88323",
+    "prior/wpuq_2019_household_heldout_metrics_by_household.csv": "c31d2bde17ca3b735c0b82eee4d7f65ab5d365621bfab47bd3a9f44bd308ccd2",
+    "prior/repeated_household_grouped_metrics_by_repeat.csv": "e98191c66fc739f1a9f37091fc7cd55cb634fec12867c07f0fb337f18abc388b",
+    "prior/repeated_household_grouped_folds.csv": "6232936624304de9a9c6b0fb3d2c3e2399b0c64f1f6225fe2de8610c83f07bc6",
+    "prior/repeated_household_grouped_manifest.json": "3e1d684e49677dc474c108017b62da8e3d14772f97afef78e045ba9267f18d77"
+  },
+  "executed_source_code_sha256": {
+    "repeated_refit_seed_sensitivity.py": "c261d3c3495620a893d0bfbbafcb893f48df34dedc72d157816e23c4cdbf14b7",
+    "competitive_household_forecasting.py": "104267d9660e3b7666c800fd5d1fb4c236551cb31c68aa50d77d0661e8d122eb",
+    "wpuq_household_heldout.py": "1f1a3df047227d77b7e0f49cf3601df2472fdf8c93dcde8f8c7b4d5c6ecf916b",
+    "wpuq_dataset.py": "2b1c2c7f0cd9bb9321a7f8a990528a4cd1aae8a54b7961a800e32facca3b0c8b",
+    "download_wpuq.py": "e3a56f8cb0ec649eb675d98b6ff0a4cf2b806b65818e41a88b577ae3580ecf94",
+    "repeated_household_grouped.py": "6fddee61ff15638006129c019dfd31e41121e688cfd9cb9cb657399536479269"
+  },
+  "source_record_fingerprints": {
+    "original_protocol_fa_sha256": "ec27bf2068d148a3fd94696da7e3a70f43888a09db4883d21562a4c54d3cb5d4",
+    "original_results_fa_sha256": "666a3104ef2f5a2fe2a4ca9b113d76823a260960c9e57fde59f7551630e9ab33",
+    "original_run_manifest_sha256": "484f0d58732e5bc2815245c92276fbd51cda814b621b5a8f0e293bfed5ad1e80",
+    "source_manifest_sha256_as_recorded_by_audit": "484f0d58732e5bc2815245c92276fbd51cda814b621b5a8f0e293bfed5ad1e80",
+    "independent_audit_sha256": "df23c0f4b6e2de833ba887fecdeb512d775c37ea558fa3870be11af48d151710",
+    "adversarial_validation_sha256": "50e38ffef4e1d3f33e7820094cfcc57d1a98cde50ee7bb44cd24aa2ac4e41de9"
+  },
+  "public_source_notes": {
+    "persian_protocol": {
+      "path": "source/PROTOCOL_FA.md",
+      "source_sha256": "ec27bf2068d148a3fd94696da7e3a70f43888a09db4883d21562a4c54d3cb5d4",
+      "released_copy_sha256": "ec27bf2068d148a3fd94696da7e3a70f43888a09db4883d21562a4c54d3cb5d4",
+      "local_path_redactions": false
+    },
+    "persian_results": {
+      "path": "source/RESULTS_FA.md",
+      "source_sha256": "666a3104ef2f5a2fe2a4ca9b113d76823a260960c9e57fde59f7551630e9ab33",
+      "released_copy_sha256": "309883241c6ccf0e2acee69516a31a165d02331d75aca733462eeb971fc71ef6",
+      "local_path_redactions": true,
+      "redactions": "absolute local filesystem links are replaced with a note; links to files inside this release use relative paths"
+    }
+  },
+  "release_scope": {
+    "summary_script_recomputes": "equal-household MAE/RMSE/bias means, household-bootstrap intervals, and paired MAE contrasts from the released per-home aggregate scores",
+    "summary_script_does_not_recompute": "model fitting or the raw-data feature pipeline",
+    "full_refit_requirements_not_bundled": "raw WPuQ file, six recorded execution-source files, and prior-phase input artifacts are not bundled; use the dataset DOI and the recorded hashes to identify/verify inputs"
+  },
+  "released_files": {
+    "PROTOCOL.md": {
+      "bytes": 3759,
+      "sha256": "b487e26b0bd6f8afc87895296390336a59d442533f0eb98ecff6e0d7b6926082"
+    },
+    "README.md": {
+      "bytes": 4912,
+      "sha256": "a126c1fccd1ca1d11a18bfbd8f60406a364b7ae299dc11daa97123c5f495aea9"
+    },
+    "assets/paired-mae-gains.png": {
+      "bytes": 90376,
+      "sha256": "a9ca947a3623f0acf0c524988e1152cf32f6998cdda1ce453d2476c6af9ccbff"
+    },
+    "outputs/v1/RESULTS.md": {
+      "bytes": 6841,
+      "sha256": "abf5ae3b86a080e07e3acb066e75e65d980b3eeac8a3b04c21cfe9adac19c521"
+    },
+    "outputs/v1/fold_assignments.csv": {
+      "bytes": 53210,
+      "sha256": "3ee919eb114d9b5eb8fbe26835739b739fdfa67687612a61c142871be2ad0f96"
+    },
+    "outputs/v1/household_cluster_bootstrap.csv": {
+      "bytes": 1663,
+      "sha256": "0fcd492faad6e5542ce142610199086181bcc35c2e6eae241017d3bfc842a14b"
+    },
+    "outputs/v1/new_fit_seed_fold_checkpoints.csv": {
+      "bytes": 539827,
+      "sha256": "d22e56323c6f2fd93e20e456e07a6b649eb8b7584ce16bb3d3c456fc16fbf44e"
+    },
+    "outputs/v1/new_fit_seed_scores.csv": {
+      "bytes": 495872,
+      "sha256": "2a870947b25a997188c7ec8652c9186c2e528cfbaf1b652cbda0ce8d2ba56115"
+    },
+    "outputs/v1/paired_mae_contrasts.csv": {
+      "bytes": 1240,
+      "sha256": "4338d553db988feb06d18b25f33baaa961711ee2005297878fb94d3f6d6756d5"
+    },
+    "outputs/v1/per_home_all_seed_summary.csv": {
+      "bytes": 7815,
+      "sha256": "cbc7cc06e174d010ad1747c311cb52d8a852a1aca1c767e6e0a0d36a9050e808"
+    },
+    "outputs/v1/per_home_per_repeat_per_seed.csv": {
+      "bytes": 1062924,
+      "sha256": "ca0782125e6e4a58e8df054d91efa5011770f309e44d0102683312b9966b33f0"
+    },
+    "outputs/v1/per_home_seed_summary.csv": {
+      "bytes": 21503,
+      "sha256": "87e0018a3dae6d50bac97dda56632094d9076d38d4107ea3d9992c349c177377"
+    },
+    "outputs/v1/rank_stability.csv": {
+      "bytes": 336,
+      "sha256": "e877e350042efb5f43e65e1dc3554572bd46a8f08ca98c139cff322fb3a76b32"
+    },
+    "outputs/v1/repeat_seed_metrics.csv": {
+      "bytes": 8544,
+      "sha256": "aebc6e934bcd26b4ac0385d3ba3b81d66d4cf093b34c91fc6c585e6239e05685"
+    },
+    "outputs/v1/reproduce_summary.py": {
+      "bytes": 6334,
+      "sha256": "3c792244d3a262e630063323156cb9aac151dd7a034b85d79fba83ea03eb5016"
+    },
+    "outputs/v1/requirements-reproduce.txt": {
+      "bytes": 27,
+      "sha256": "bd23c47bbcc3e7a1f2765696b4444d135697122f6a7958f156c715d045dcb4c1"
+    },
+    "outputs/v1/split_sensitivity.csv": {
+      "bytes": 746,
+      "sha256": "a06afb63ae62c62e91a9a5fadb4c2d7ea3346d4875e997fd7be09a498edbe606"
+    },
+    "outputs/v1/summary_metrics.csv": {
+      "bytes": 431,
+      "sha256": "ec183c2d1d0694b8adf6f9d41e77c27f8534f488848d0215f93dcce36e7cbfa1"
+    },
+    "outputs/v1/verification.json": {
+      "bytes": 3169,
+      "sha256": "b1315d1e8601e75526ca2b993f4bb9c6a7d7fd3fceee6e2e13528288991c10d9"
+    },
+    "source/PROTOCOL_FA.md": {
+      "bytes": 6397,
+      "sha256": "ec27bf2068d148a3fd94696da7e3a70f43888a09db4883d21562a4c54d3cb5d4"
+    },
+    "source/RESULTS_FA.md": {
+      "bytes": 9952,
+      "sha256": "309883241c6ccf0e2acee69516a31a165d02331d75aca733462eeb971fc71ef6"
+    }
+  }
+}

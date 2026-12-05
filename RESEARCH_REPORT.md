@@ -4,7 +4,9 @@
 
 GridWise AI studies a two-stage decision problem in which short-horizon electricity demand forecasts are converted into a feasible flexible-load schedule. The central methodological question is not whether a machine-learning model can reduce prediction error in isolation. It is whether a forecasting-and-optimization pipeline can provide a stable, interpretable, and constraint-respecting basis for operational decisions.
 
-The system uses a public household-energy dataset as a reproducible proxy for industrial telemetry. It evaluates models with chronological holdouts and expanding-window validation, quantifies forecast uncertainty through quantile regression, studies feature contributions through ablation, and formulates scheduling as a linear program. The resulting analysis makes explicit where the system performs well, where simple baselines remain competitive, and which assumptions prevent a production interpretation.
+This report covers the repository's UCI Appliances Energy Prediction benchmark, a residential dataset from one home. It is a reproducible development testbed, not evidence of performance in factories, grid assets, or other homes. The report evaluates models with chronological holdouts and expanding-window validation, quantifies forecast uncertainty through quantile regression, studies feature contributions through ablation, and formulates scheduling as a linear program.
+
+> **Separate study:** a distinct offline WPuQ 2019 household-grouped evaluation is documented in the [WPuQ report](research/wpuq-2019-seed-sensitivity/outputs/v1/RESULTS.md) and [protocol](research/wpuq-2019-seed-sensitivity/PROTOCOL.md). Its results are not part of this UCI analysis or the static Hugging Face demo.
 
 ## 1. Research question and contribution
 
@@ -48,6 +50,8 @@ This design tests whether performance is stable across time rather than dependen
 ## 5. Benchmark interpretation
 
 The point-holdout benchmark currently shows that the previous-reading baseline has the best MAE, while Gradient Boosting has the best RMSE and R². This result is scientifically useful rather than embarrassing. It indicates that the supervised model improves the treatment of larger deviations but does not dominate a highly local persistence baseline on every loss function.
+
+At the 10-minute sampling cadence, “same hour yesterday” requires a 144-observation lag (24 × 6). A separate 24-observation feature lag is four hours, not one day.
 
 A responsible deployment decision would therefore depend on the operational loss. If every watt-hour of average absolute error has equal value, persistence may be preferred. If large misses create disproportionate peak or procurement risk, the lower RMSE of Gradient Boosting may be more relevant. The choice should be made with a domain-specific cost function, not by reporting the most favorable metric.
 
