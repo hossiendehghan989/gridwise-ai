@@ -14,6 +14,7 @@
 The project is built for people who want to inspect the full path from **data → model → constraint → decision**. Its core benchmark uses the public UCI Appliances Energy Prediction dataset as a reproducible residential testbed—not as evidence of performance on other homes, factories, or grid assets.
 
 > **Try the live browser demo:** [GridWise AI on Hugging Face](https://huggingface.co/spaces/hossien1381/gridwise-ai). This separate static Space displays a fixed historical UCI benchmark snapshot from one home in Belgium and runs its schedule optimizer in the browser; it does not train models or provide live inference. It is not the separate WPuQ study described below.
+> **Evaluation evidence:** [Results and claim boundaries](EVALUATION_EVIDENCE.md) for the separate offline studies.
 
 > **Scope note:** this repository is a serious research prototype, not a claim of production readiness. Tariffs, carbon signals, and equipment constraints are illustrative and must be replaced and validated before operational use.
 
