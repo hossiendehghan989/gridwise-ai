@@ -1,0 +1,11 @@
+{
+  "checksums_verified": 28,
+  "checksums_verified_after_write": 28,
+  "failures": [],
+  "raw_dataset_or_run_level_file_scan": "passed",
+  "required_files": 26,
+  "scope_note": "This is a package-integrity check; it is not a model-performance validation.",
+  "source_code_hashes_checked": 7,
+  "status": "passed",
+  "validated_utc": "2026-12-06T12:37:28.074697+00:00"
+}

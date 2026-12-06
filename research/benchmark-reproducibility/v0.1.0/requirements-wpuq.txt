@@ -1,0 +1,2 @@
+# Optional dependency for loading the official WPuQ HDF5 dataset.
+h5py==3.16.0
