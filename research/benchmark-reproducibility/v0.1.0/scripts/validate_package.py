@@ -5,7 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -135,7 +135,7 @@ def main() -> None:
 
     checksum_count = verify_checksum_file(failures)
     validation = {
-        "validated_utc": datetime.now(timezone.utc).isoformat(),
+        "validated_utc": datetime.now(UTC).isoformat(),
         "status": "passed" if not failures else "failed",
         "required_files": len(REQUIRED),
         "checksums_verified": checksum_count,

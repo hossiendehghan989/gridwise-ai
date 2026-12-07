@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,7 +31,7 @@ def main() -> None:
         "manifest_version": 1,
         "package": "GridWise Benchmark Reproducibility Package",
         "version": "0.1.0-review",
-        "created_utc": datetime.now(timezone.utc).isoformat(),
+        "created_utc": datetime.now(UTC).isoformat(),
         "status": "local review only; not approved, committed, uploaded, merged, or published",
         "runnable_scope": [
             "WPuQ 2019 five-fold household-held-out benchmark",

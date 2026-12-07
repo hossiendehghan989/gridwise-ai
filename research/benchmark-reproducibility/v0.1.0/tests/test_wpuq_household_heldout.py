@@ -1,10 +1,40 @@
+import importlib
+import sys
+import types
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
-from scripts.wpuq_household_heldout import (
-    _household_folds,
-    benchmark_household_heldout_panel,
-)
+PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+if str(PACKAGE_ROOT) not in sys.path:
+    sys.path.insert(0, str(PACKAGE_ROOT))
+
+# The host repository also has a top-level ``src`` package. Load this package's
+# sources under the same local imports used by its runner, then restore any
+# already-imported host modules so this test cannot contaminate other tests.
+_existing_src_modules = {
+    name: module
+    for name, module in tuple(sys.modules.items())
+    if name == "src" or name.startswith("src.")
+}
+for _module_name in _existing_src_modules:
+    sys.modules.pop(_module_name, None)
+
+_package_src = types.ModuleType("src")
+_package_src.__path__ = [str(PACKAGE_ROOT / "src")]
+sys.modules["src"] = _package_src
+
+try:
+    _benchmark = importlib.import_module("scripts.wpuq_household_heldout")
+finally:
+    for _module_name in tuple(sys.modules):
+        if _module_name == "src" or _module_name.startswith("src."):
+            sys.modules.pop(_module_name, None)
+    sys.modules.update(_existing_src_modules)
+
+_household_folds = _benchmark._household_folds
+benchmark_household_heldout_panel = _benchmark.benchmark_household_heldout_panel
 
 
 def _panel(households=("SFH3", "SFH13", "SFH20")):

@@ -1,6 +1,6 @@
 {
   "checksum_file": "SHA256SUMS (covers all files except itself)",
-  "created_utc": "2026-12-06T12:37:28.023076+00:00",
+  "created_utc": "2026-12-07T12:32:25.579072+00:00",
   "explicitly_not_bundled": [
     "raw WPuQ, IDEAL, UCI, or StoreNet observations",
     "per-household benchmark metrics or prediction rows",
@@ -104,9 +104,9 @@
       "sha256": "5cfe8471371f50b9fb55df4ff7071ab48a47306f85744b54111d63f4f8f928da"
     },
     {
-      "bytes": 2512,
+      "bytes": 2498,
       "path": "scripts/build_package_manifest.py",
-      "sha256": "2ef5a6a7fd654bf94e39ce65ae31a63758d5c11d6e670148d51caecdd8d9857c"
+      "sha256": "c77189e85eac4c683b24f8b1900e2dbf4ca82c7500a394020aa2c1f44f482169"
     },
     {
       "bytes": 18368,
@@ -114,9 +114,9 @@
       "sha256": "ae42ca714b94a2453d355227934c071f5ea93aac716a2c6b091089f642f9880e"
     },
     {
-      "bytes": 7807,
+      "bytes": 7793,
       "path": "scripts/validate_package.py",
-      "sha256": "c494f2b60cacf0da88f5c9e1c764fb66c2d9aa1abf2553bb9003229aa990920f"
+      "sha256": "bca791818cd93183cc8e6af04d8c433a837c4fc2900d9d11049bf9b65ea8871b"
     },
     {
       "bytes": 21185,
@@ -134,9 +134,9 @@
       "sha256": "2b1c2c7f0cd9bb9321a7f8a990528a4cd1aae8a54b7961a800e32facca3b0c8b"
     },
     {
-      "bytes": 4239,
+      "bytes": 5342,
       "path": "tests/test_wpuq_household_heldout.py",
-      "sha256": "e3eac004692f74330ee436885e1aa308aa10b8e30c8ad280b77a3bb77ee73bd5"
+      "sha256": "274efbe44365f67518701bacb458d751e510ca9f15c24803018e28a035f31995"
     }
   ],
   "files_count": 26,
