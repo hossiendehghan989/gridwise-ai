@@ -1,0 +1,55 @@
+{
+  "protocol_id": "gridwise-wpuq-2019-heldout-household-bootstrap-v1",
+  "run_id": "wpuq-2019-heldout-bootstrap-seed20261203-50k",
+  "status": "reference outputs included; per-household input scores are generated locally, not bundled",
+  "input_source": "Output files from the five-fold household-held-out benchmark in wpuq_2019_household_heldout.json",
+  "input_files": [
+    "wpuq_2019_household_heldout_metrics.csv",
+    "wpuq_2019_household_heldout_folds.csv"
+  ],
+  "channels": ["household", "heat_pump"],
+  "candidate": "pooled_lag_calendar",
+  "baselines": ["persistence", "previous_24h"],
+  "paired_population": {
+    "scored_homes_per_channel": 34,
+    "folds": 5,
+    "scored_homes_per_fold": [8, 8, 7, 6, 5],
+    "sampling_unit": "whole household",
+    "stratification": "resample within each fixed held-out fold, preserving its observed scored-home count",
+    "paired_methods_share_same_resampled_households": true
+  },
+  "bootstrap": {
+    "replicates": 50000,
+    "seed": 20261203,
+    "rng": "numpy.random.default_rng",
+    "primary_effect": "baseline per-home MAE minus candidate per-home MAE; positive favors candidate",
+    "point_estimate": "unweighted mean of paired per-home differences",
+    "interval": "percentile bootstrap",
+    "multiple_comparison_family": {
+      "size": 4,
+      "definition": "two baselines by two channels",
+      "method": "Bonferroni familywise adjustment",
+      "familywise_alpha": 0.05,
+      "central_per_contrast_interval_pct": 98.75,
+      "lower_percentile": 0.625,
+      "upper_percentile": 99.375
+    }
+  },
+  "required_validation": [
+    "34 complete paired homes in each channel",
+    "exactly five folds with scored-home counts 8/8/7/6/5",
+    "one held-out fold per home and same home-to-fold mapping across channels",
+    "aligned observed test-row counts across all three methods for each home",
+    "aligned training-row counts across all three methods per fold",
+    "four results reproduce the included reference estimates and adjusted interval bounds within 2e-9 W"
+  ],
+  "claim_boundary": "Household-sampling uncertainty conditional on the five already-fitted fold models and fixed fold assignment. Does not include model-refit, fold-selection, dataset, site, year, or deployment uncertainty.",
+  "outputs": [
+    "wpuq_heldout_bootstrap_contrasts.csv (aggregate only)",
+    "wpuq_heldout_bootstrap_report.md",
+    "validation.json",
+    "run_manifest.json"
+  ],
+  "individual_level_outputs_in_package": false,
+  "reproduction_command": "python scripts/reproduce_household_bootstrap.py --metrics results/core/wpuq_2019_household_heldout_metrics.csv --folds results/core/wpuq_2019_household_heldout_folds.csv --reference reference/wpuq_heldout_bootstrap_reference.csv --output-dir results/bootstrap --bootstrap-resamples 50000 --seed 20261203"
+}
