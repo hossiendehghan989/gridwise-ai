@@ -1,0 +1,126 @@
+{
+  "protocol_id": "gridwise-wpuq-2019-household-heldout-v1",
+  "run_id": "wpuq-2019-household-heldout-kfold5-cutoff-2019-10-20-seed42",
+  "package_version": "0.1.0-review",
+  "status": "local review package; not approved or published",
+  "source_revision": {
+    "git_commit": "5233d244cd4345425543d7680d891655f90bf8ce",
+    "git_tree": "9bbcc42f9d1f24d8fde9b18f8a45ddfb1ec87d23",
+    "working_tree_dirty_at_captured_run": false,
+    "execution_completed_utc": "2026-12-05T16:14:30Z",
+    "source_bundle_sha256": "13d3b9eb21b3e4763aafe64ef8136d1b0d7cba88f42e6a845cfba9a0d621fcf5",
+    "source_files_sha256": {
+      "WPuQ_DATASET_MANIFEST.json": "6ba53b4a9288b10e3307800f4f23c979aa68a12639309d8e935ded98c4eb8139",
+      "download_wpuq.py": "e3a56f8cb0ec649eb675d98b6ff0a4cf2b806b65818e41a88b577ae3580ecf94",
+      "requirements-wpuq.txt": "45b7968593150fc1b8f3d0589d949e8ff275b33590bfbd252126cc36d16b6155",
+      "requirements.lock": "5cfe8471371f50b9fb55df4ff7071ab48a47306f85744b54111d63f4f8f928da",
+      "scripts/wpuq_household_heldout.py": "1f1a3df047227d77b7e0f49cf3601df2472fdf8c93dcde8f8c7b4d5c6ecf916b",
+      "src/provenance.py": "dd60e7d6a6289b0c44761070b3074e91993a5b3c9bd240dfdc1a5d2094f97fbc",
+      "src/wpuq_dataset.py": "2b1c2c7f0cd9bb9321a7f8a990528a4cd1aae8a54b7961a800e32facca3b0c8b"
+    }
+  },
+  "dataset": {
+    "name": "WPuQ household and heat-pump electrical load profiles",
+    "version": "2.0",
+    "record_doi": "10.5281/zenodo.5642902",
+    "record_url": "https://zenodo.org/records/5642902",
+    "paper_doi": "10.1038/s41597-022-01156-1",
+    "license": "CC BY 4.0",
+    "filename": "2019_data_15min.hdf5",
+    "resolution_minutes": 15,
+    "published_bytes": 459112136,
+    "published_md5": "f8971419fa5138c9e69be58a79e2e5a8",
+    "verified_sha256": "6d3a9f5ab6b829b2fe2692d9fc26c6c03b6480d9f5bbae4bc7eec30069f61271",
+    "included_in_package": false,
+    "download_verification": ["byte size", "MD5", "SHA-256"]
+  },
+  "population_and_target": {
+    "observed_homes_in_selected_file": 37,
+    "channels": ["household", "heat_pump"],
+    "target_field": "author-defined P_TOT",
+    "target_unit": "W average active power per 15-minute interval",
+    "source_rows": 2592960,
+    "finite_source_rows": 2427070,
+    "missing_or_nan_source_rows": 165890,
+    "off_grid_timestamps": 0,
+    "households_scored_per_channel": 34,
+    "pv_policy": "Use author-defined P_TOT for household load; score heat-pump channel separately.",
+    "missing_data_policy": "Preserve source NaNs and gaps; no additional interpolation or upsampling; exclude unavailable target/features from fitting or scoring."
+  },
+  "split_and_leakage_controls": {
+    "fold_count": 5,
+    "random_state": 42,
+    "test_fraction_argument": 0.2,
+    "cutoff_utc": "2019-10-20T00:00:00Z",
+    "cutoff_policy": "Predeclared common UTC timestamp, independent of individual household timestamp extents.",
+    "fold_strategy": "KFold (PV stratification unavailable at requested fold count)",
+    "folds_are_household_grouped": true,
+    "scored_households_by_fold_and_channel": [8, 8, 7, 6, 5],
+    "training_rows": "For each fold and channel, fit only on pre-cutoff rows from homes outside the held-out fold.",
+    "test_rows": "Post-cutoff observations from held-out homes only.",
+    "automated_guards": [
+      "assert train and held-out household ID sets do not overlap",
+      "assert every fold partitions the complete household roster",
+      "paired methods use the same complete-case test rows per held-out home",
+      "unit tests check deterministic folds, leakage prevention, and fixed cutoff behavior"
+    ],
+    "prediction_protocol": "Rolling one-step ahead; held-out-home lag features use observed history, including earlier observations in the test block.",
+    "claim_boundary": "Unseen-in-training household given observed recent meter history; not zero-history cold start, multi-step forecast, multiple-year validation, or deployment validation.",
+    "household_roster_included": false
+  },
+  "features": [
+    "lag_1_w",
+    "lag_4_w",
+    "lag_96_w",
+    "rolling_4_w",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "month"
+  ],
+  "feature_semantics": {
+    "cadence_minutes": 15,
+    "daily_lag_rows": 96,
+    "daily_lag_elapsed_minutes": 1440,
+    "calendar_timezone": "Europe/Berlin",
+    "rolling_mean": "previous four observations, shifted to avoid using the target row"
+  },
+  "model": {
+    "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+    "max_iter": 100,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "baselines": {
+    "persistence": "previous 15-minute observation, lag_1_w",
+    "previous_24h": "same 15-minute interval one day earlier, lag_96_w"
+  },
+  "metrics": {
+    "per_household": ["MAE", "RMSE", "bias"],
+    "primary_aggregation": "Macro-average per-household metrics with equal weight per household.",
+    "unit": "W"
+  },
+  "software": {
+    "python": "3.12.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "h5py": "3.16.0"
+  },
+  "outputs": {
+    "aggregate_reference": "../outputs/wpuq_2019_household_heldout_summary.csv",
+    "fresh_run_outputs": [
+      "wpuq_2019_household_heldout_summary.csv",
+      "wpuq_2019_household_heldout_metrics.csv (local, household-level)",
+      "wpuq_2019_household_heldout_folds.csv",
+      "wpuq_2019_household_heldout_quality.csv",
+      "wpuq_2019_household_heldout_manifest.json"
+    ],
+    "fresh_run_output_files_not_bundled": true
+  },
+  "reproduction_command": "python scripts/wpuq_household_heldout.py --input data/wpuq/2019_data_15min.hdf5 --output-dir results/core --test-fraction 0.2 --folds 5 --seed 42 --cutoff-utc 2019-10-20T00:00:00Z"
+}

@@ -1,0 +1,68 @@
+{
+  "analysis": "Paired, fold-stratified household bootstrap of the WPuQ 2019 five-fold held-out-home benchmark",
+  "created_utc": "2026-12-06T12:36:44.911819+00:00",
+  "inputs": [
+    {
+      "bytes": 34946,
+      "filename": "wpuq_2019_household_heldout_metrics.csv",
+      "sha256": "c31d2bde17ca3b735c0b82eee4d7f65ab5d365621bfab47bd3a9f44bd308ccd2"
+    },
+    {
+      "bytes": 629,
+      "filename": "wpuq_2019_household_heldout_folds.csv",
+      "sha256": "35a080c6b18c2ac3e89e8368beea1e2b898ba5d3a218d72a48f47f47eb02ae20"
+    },
+    {
+      "bytes": 2320,
+      "filename": "wpuq_heldout_bootstrap_reference.csv",
+      "sha256": "f3a8f45537d4a6c8a781f646eeb03971b3a6b258dbd6b3a647bdaa6398f5bcb2"
+    }
+  ],
+  "outputs": [
+    {
+      "bytes": 1748,
+      "filename": "wpuq_heldout_bootstrap_contrasts.csv",
+      "sha256": "d431d3cdfad81f8737d6d6b2b33742a3fc38f921b04d6b7bdeef5f0f220f4bce"
+    },
+    {
+      "bytes": 1471,
+      "filename": "wpuq_heldout_bootstrap_report.md",
+      "sha256": "ac8b05abdf868c6f66b740ffe0c6793f7d553af4f41a1615f76a89d786e5823e"
+    },
+    {
+      "bytes": 1392,
+      "filename": "validation.json",
+      "sha256": "ca7ecb4e0005f696682911afae61837ce6be2d2ece66b110244c686e38beca32"
+    }
+  ],
+  "run_id": "wpuq-2019-household-heldout-bootstrap-20261203",
+  "scope_limit": "Conditional on five fitted fold models and fixed fold assignments; no model refit or fold selection uncertainty.",
+  "script": {
+    "filename": "reproduce_household_bootstrap.py",
+    "sha256": "ae42ca714b94a2453d355227934c071f5ea93aac716a2c6b091089f642f9880e"
+  },
+  "settings": {
+    "bootstrap_resamples": 50000,
+    "family_size": 4,
+    "familywise_alpha": 0.05,
+    "fold_scored_household_counts": [
+      8,
+      8,
+      7,
+      6,
+      5
+    ],
+    "per_contrast_interval": "central 98.75% percentile interval",
+    "percentiles": [
+      0.625,
+      99.375
+    ],
+    "resampling_unit": "whole household, stratified within fixed fold",
+    "seed": 20261203
+  },
+  "software": {
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "python": "3.12.3"
+  }
+}
