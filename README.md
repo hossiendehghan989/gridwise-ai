@@ -52,10 +52,10 @@ The benchmark uses the final **20% of the time-ordered dataset** as an out-of-sa
 | **Gradient Boosting** | **29.2** | **62.0** | **0.53** | 26.8% |
 | Naive: rolling mean | 34.1 | 75.1 | 0.31 | 28.9% |
 | Extra Trees | 39.4 | 67.7 | 0.44 | 40.9% |
-| Naive: same hour yesterday | 53.4 | 111.7 | -0.52 | 51.0% |
+| Naive: same time previous day | 53.411108 | 111.714556 | -0.523587 | 51.026406% |
 | Random Forest | 63.1 | 96.1 | -0.13 | 69.8% |
 
-At the dataset's 10-minute cadence, “same hour yesterday” uses a 144-observation lag (24 × 6). The separate 24-observation model feature represents four hours, not one day.
+At the source's 10-minute cadence, “same time previous day” uses a 144-row lag (24 × 60 ÷ 10). The separate 24-row model feature represents four hours, not one day.
 
 **Scheduling scenario:** the optimizer preserves a **1,200 Wh** flexible-energy budget and reduces the combined demand peak by **100 Wh** under a **300 Wh per-period cap**.
 
