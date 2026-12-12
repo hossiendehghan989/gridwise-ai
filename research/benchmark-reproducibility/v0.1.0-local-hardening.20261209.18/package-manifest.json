@@ -1,0 +1,280 @@
+{
+  "checksum_file": "SHA256SUMS (covers every regular package file except itself)",
+  "created_utc": "2026-12-12T02:40:21.668497+00:00",
+  "explicitly_not_bundled": [
+    "raw WPuQ, IDEAL, UCI, or StoreNet observations",
+    "raw data from the thirteen screened independent sources",
+    "new independent-dataset models, predictions, metrics, or bootstrap artifacts",
+    "per-household benchmark metrics or prediction rows",
+    "held-out household rosters or timestamp-level manifests",
+    "frozen IDEAL model checkpoints"
+  ],
+  "files": [
+    {
+      "bytes": 1072,
+      "path": "LICENSE",
+      "sha256": "f3c62c15f9488d1c5f8818c5b10bd9dfcb45a0e6e79362e780c0ef1c67aaebac"
+    },
+    {
+      "bytes": 34942,
+      "path": "README.fa.md",
+      "sha256": "264b60c649212fa711fde5a1e7a11b90381af8f6160d6432f9f8b4857dcdd6f2"
+    },
+    {
+      "bytes": 24588,
+      "path": "README.md",
+      "sha256": "f4e6f1116d7e60864ae2bbc565e434d4adc1abdeb232468d3738edcb3d651c06"
+    },
+    {
+      "bytes": 3038,
+      "path": "WPuQ_DATASET_MANIFEST.json",
+      "sha256": "1ab932746aa3de153b1264c255d6df1a0b2105236a170c2eb39bb3e841fc6edf"
+    },
+    {
+      "bytes": 7596,
+      "path": "download_wpuq.py",
+      "sha256": "c05b59463537061caba70fae2a1bbdbde5d2620b95bc035111edb5921758d967"
+    },
+    {
+      "bytes": 2080,
+      "path": "outputs/bootstrap/run_manifest.json",
+      "sha256": "4289b09d24afa3ae2fb76cdb3ccb6c2c59fde8ee6a1c3e9cccaaccb6e8d9502d"
+    },
+    {
+      "bytes": 1392,
+      "path": "outputs/bootstrap/validation.json",
+      "sha256": "ca7ecb4e0005f696682911afae61837ce6be2d2ece66b110244c686e38beca32"
+    },
+    {
+      "bytes": 1748,
+      "path": "outputs/bootstrap/wpuq_heldout_bootstrap_contrasts.csv",
+      "sha256": "d431d3cdfad81f8737d6d6b2b33742a3fc38f921b04d6b7bdeef5f0f220f4bce"
+    },
+    {
+      "bytes": 1471,
+      "path": "outputs/bootstrap/wpuq_heldout_bootstrap_report.md",
+      "sha256": "ac8b05abdf868c6f66b740ffe0c6793f7d553af4f41a1615f76a89d786e5823e"
+    },
+    {
+      "bytes": 835,
+      "path": "outputs/wpuq_2019_household_heldout_summary.csv",
+      "sha256": "f1b709ee5fb29557bf8147553c3d702d5698fe84506cbbe3e0461687401cb00c"
+    },
+    {
+      "bytes": 13794,
+      "path": "protocols/wpuq_2019_household_heldout.json",
+      "sha256": "e13ade362f995a22cb6bbb194954e458bb5e5a7d79e7609a74374b89ea64e9e8"
+    },
+    {
+      "bytes": 5519,
+      "path": "protocols/wpuq_heldout_cluster_bootstrap.json",
+      "sha256": "b8437620cbfa44b0f212bd3075a64e1a6a675428b19aab12e10694264dd494b1"
+    },
+    {
+      "bytes": 105,
+      "path": "pyproject.toml",
+      "sha256": "d324cb2de75b16b702fe4f52151616cd397b65e9f72a0291e08216dfcc843970"
+    },
+    {
+      "bytes": 2320,
+      "path": "reference/wpuq_heldout_bootstrap_reference.csv",
+      "sha256": "f3a8f45537d4a6c8a781f646eeb03971b3a6b258dbd6b3a647bdaa6398f5bcb2"
+    },
+    {
+      "bytes": 5092,
+      "path": "reports/claim-boundary-ledger.json",
+      "sha256": "71ca302218363be14609231f9533da990e7e04c9bc26f8eedf09a41cfb5c86f4"
+    },
+    {
+      "bytes": 13497,
+      "path": "reports/evidence-scope.fa.md",
+      "sha256": "811a7163b6cf2dde6371b88e549bcceae1ce1772604c4135b85ec2fcf680d76f"
+    },
+    {
+      "bytes": 9693,
+      "path": "reports/evidence-scope.md",
+      "sha256": "9c5b7b85a023fe7325853eb8b42efece06fdf289007debfd3b9b6bbd471dc15f"
+    },
+    {
+      "bytes": 14699,
+      "path": "reports/external-candidate-review-2026-12-09.md",
+      "sha256": "1ed299127f6f3d77e48fb1adbe6ab7930d3ba90c4998e205e8331556b65b90a7"
+    },
+    {
+      "bytes": 14481,
+      "path": "reports/external-candidate-review-gates-2026-12-09.json",
+      "sha256": "49c0faa28af9066c5354b7754a10f7af2ccf4a6651e7b0341f29865692b0f9ac"
+    },
+    {
+      "bytes": 7191,
+      "path": "reports/external-evidence-registry.json",
+      "sha256": "b2bcc6d53aee471bd11a34b2047e6a2a99740a140940f4c00da99663c331a5e1"
+    },
+    {
+      "bytes": 2610,
+      "path": "reports/ideal-source-reconciliation.md",
+      "sha256": "6968926480a844d1728b99eb8ffa8b45761437024527d204ebf791b4194f296f"
+    },
+    {
+      "bytes": 40248,
+      "path": "reports/independent-dataset-pre-score-gates.json",
+      "sha256": "cede2c276953f66a0daec2e011cd1c6a06c320965c6b7e69bbc5d017043d6644"
+    },
+    {
+      "bytes": 12464,
+      "path": "reports/independent-dataset-screening-2026-12-09.md",
+      "sha256": "f8094408cbb7ba1aa97ed3a93daca294beae1bb1309fb2a20491634f33748e48"
+    },
+    {
+      "bytes": 2121,
+      "path": "reports/refit-source-reconciliation.md",
+      "sha256": "06d160e6aef3ab559f3f54da29dcdff0e91aa617f4c8283cfc81d735d5dc61fa"
+    },
+    {
+      "bytes": 70182,
+      "path": "reports/verification-record.fa.md",
+      "sha256": "9ecacab0f627d26bec6c30750cdeff6a7a3bbf747f3bfc55e3dba408df8cc9d9"
+    },
+    {
+      "bytes": 49327,
+      "path": "reports/verification-record.md",
+      "sha256": "31d95e3bcf5e2b235629cb3fb87a1010f0f7e5b5f91e5454e7e2bafcf7a9c2cc"
+    },
+    {
+      "bytes": 79,
+      "path": "requirements-wpuq.txt",
+      "sha256": "45b7968593150fc1b8f3d0589d949e8ff275b33590bfbd252126cc36d16b6155"
+    },
+    {
+      "bytes": 1083,
+      "path": "requirements.lock",
+      "sha256": "5cfe8471371f50b9fb55df4ff7071ab48a47306f85744b54111d63f4f8f928da"
+    },
+    {
+      "bytes": 5873,
+      "path": "scripts/build_package_manifest.py",
+      "sha256": "4ddfff7e79b1686c14a34a39d32426271bb7a4748a606acd0a956c65885db0b1"
+    },
+    {
+      "bytes": 41225,
+      "path": "scripts/compare_wpuq_hour_encodings.py",
+      "sha256": "384bd239bd9e246cddc294092e1cf16efa0f4950522b2019384276b3539721e1"
+    },
+    {
+      "bytes": 34739,
+      "path": "scripts/local_artifact_policy.py",
+      "sha256": "96559817a40d543ce55a904d49c67b8b411012d4c2f36292eda8d18906d7e665"
+    },
+    {
+      "bytes": 34651,
+      "path": "scripts/reproduce_household_bootstrap.py",
+      "sha256": "dd60c03588ac047676848d0abef1ae8c244a9e47186e71c54a6b4b68dc53fbfb"
+    },
+    {
+      "bytes": 28148,
+      "path": "scripts/validate_external_candidate_review.py",
+      "sha256": "ac76818811c8b325f310b02060c73d97184711a90e8fbb8bc6faa4a34fcfb5d1"
+    },
+    {
+      "bytes": 21427,
+      "path": "scripts/validate_independent_dataset_gates.py",
+      "sha256": "a6556d79d9b6f3bb40dcfeca7549e96cfec770d263b68dcc87058cb31decd082"
+    },
+    {
+      "bytes": 85099,
+      "path": "scripts/validate_package.py",
+      "sha256": "4cf298b396164ec1f3d1c6755040fb46ca88b283079bd05bbc6b513dfdfefca6"
+    },
+    {
+      "bytes": 9214,
+      "path": "scripts/validate_wpuq_structure.py",
+      "sha256": "47923e87ddca20a513925d1f9fcb79efa300eabf8dd29038f4280a3d70506336"
+    },
+    {
+      "bytes": 27196,
+      "path": "scripts/wpuq_household_heldout.py",
+      "sha256": "0747741c6812e5322ae080973c0ad2d65b2ce893685f4b4cea5edbcd28e1f20b"
+    },
+    {
+      "bytes": 4333,
+      "path": "src/provenance.py",
+      "sha256": "364d8bd60a94fabfa0193a6df8ce719a7907fc387df44c1f675ce83e784a381b"
+    },
+    {
+      "bytes": 1226,
+      "path": "src/strict_json.py",
+      "sha256": "bf2080d734b6a04aef08fe7b46f51fc51df6431d5129a29518d4e0c669618d64"
+    },
+    {
+      "bytes": 21140,
+      "path": "src/wpuq_dataset.py",
+      "sha256": "4f5dc95699c679cacd6ed826c1d9d88127c1387b4e7aa1deaed79d1afd978a35"
+    },
+    {
+      "bytes": 12363,
+      "path": "src/wpuq_io.py",
+      "sha256": "bd176eb77a05779a9b8caa5d972983a6c96ba488ad1c474ec95a1655d8fdf4c9"
+    },
+    {
+      "bytes": 22050,
+      "path": "tests/test_compare_wpuq_hour_encodings.py",
+      "sha256": "6a7f413359b72ee58acf0ef8c3dc38df33af14f4d79765c66c21e719ffc0d994"
+    },
+    {
+      "bytes": 9780,
+      "path": "tests/test_external_candidate_review.py",
+      "sha256": "52e9aad7e17947b0de4784f498ff78c7f6da658c943c5853437a4a9533256398"
+    },
+    {
+      "bytes": 8994,
+      "path": "tests/test_independent_dataset_gates.py",
+      "sha256": "c7181808a2e0afc4d32126cfb705639bc29081150bd85ed7d6f81b46cf772fe8"
+    },
+    {
+      "bytes": 22819,
+      "path": "tests/test_local_artifact_boundaries.py",
+      "sha256": "11a3a9e21beb455ee67d93283c7b6cc57fd99460718710fa63760af19cdb9f80"
+    },
+    {
+      "bytes": 20806,
+      "path": "tests/test_reproduce_household_bootstrap.py",
+      "sha256": "4c8a74c8e713f06bbdab60b0adde59f290ef92644229775dedad0a6d4671b9ce"
+    },
+    {
+      "bytes": 51375,
+      "path": "tests/test_validate_package.py",
+      "sha256": "c47911f34cc080cddff0757d77517f88ab30dac28cd5cd6b242c4e3122ec0c52"
+    },
+    {
+      "bytes": 9232,
+      "path": "tests/test_wpuq_dataset.py",
+      "sha256": "e38c01b8a05f1ab7eb1e0f6fcf943df72d282a78baed6f2d32c651f33266a4ea"
+    },
+    {
+      "bytes": 15384,
+      "path": "tests/test_wpuq_household_heldout.py",
+      "sha256": "d7f12f6408607b65d26d456708074207cc736707cbb72754920655cda5a39cb1"
+    },
+    {
+      "bytes": 18892,
+      "path": "tests/test_wpuq_structure.py",
+      "sha256": "7b592d0b3437cacbff17de2d79085e4a62ee8e03b13310deb75681bf06ae4d5b"
+    }
+  ],
+  "files_count": 50,
+  "manifest_version": 2,
+  "metadata_files_excluded_from_this_manifest": [
+    "SHA256SUMS",
+    "package-manifest.json",
+    "package-validation.json"
+  ],
+  "package": "GridWise Benchmark Reproducibility Package",
+  "runnable_scope": [
+    "WPuQ 2019 five-fold household-held-out benchmark",
+    "four paired household-bootstrap contrasts from local benchmark outputs",
+    "optional paired hour-encoding sensitivity with aggregate-only outputs",
+    "fail-closed pre-score screening audit for thirteen cumulative independent dataset sources; no scoring"
+  ],
+  "status": "hardening package derived from merged v0.1.0; approval and publication status are external to this archive",
+  "version": "0.1.0-local-hardening.20261209.18"
+}
