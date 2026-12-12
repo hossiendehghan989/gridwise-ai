@@ -1,0 +1,60 @@
+{
+  "manifest_version": 1,
+  "dataset": "WPuQ household and heat-pump electrical load profiles",
+  "dataset_version": "2.0",
+  "record_doi": "10.5281/zenodo.5642902",
+  "concept_doi": "10.5281/zenodo.4719835",
+  "record_url": "https://zenodo.org/records/5642902",
+  "source_paper_doi": "10.1038/s41597-022-01156-1",
+  "source_paper_url": "https://www.nature.com/articles/s41597-022-01156-1",
+  "authors": [
+    "Schlemminger, Marlon",
+    "Ohrdes, Tobias",
+    "Schneider, Elisabeth",
+    "Knoop, Michael"
+  ],
+  "license": "CC BY 4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "selected_file": {
+    "filename": "2019_data_15min.hdf5",
+    "zenodo_api_download_url": "https://zenodo.org/api/records/5642902/files/2019_data_15min.hdf5/content",
+    "published_bytes": 459112136,
+    "published_md5": "f8971419fa5138c9e69be58a79e2e5a8",
+    "local_sha256": "6d3a9f5ab6b829b2fe2692d9fc26c6c03b6480d9f5bbae4bc7eec30069f61271",
+    "year": 2019,
+    "resolution_minutes": 15,
+    "expected_format": "hierarchical HDF5",
+    "observed_household_count": 37,
+    "observed_household_channel_tables": 37,
+    "observed_heat_pump_channel_tables": 37,
+    "observed_misc_data_table_count": 4
+  },
+  "population_and_measurements": {
+    "homes_reported": 38,
+    "location": "Lower Saxony, Germany",
+    "measurement_period_reported": "May 2018 through December 2020",
+    "selected_channels": [
+      "household active power",
+      "heat-pump active power"
+    ],
+    "active_power_unit": "W",
+    "timestamp_encoding": "Unix seconds since 1970-01-01 00:00:00 UTC"
+  },
+  "processing_policy": {
+    "resampling": "Use the official 15-minute aggregate as published; do not upsample or synthesize finer-resolution samples.",
+    "missingness": "Preserve source NaNs and timestamp gaps; do not interpolate additional values in this project.",
+    "pv": "Keep household profiles distinct by PV category and document whether any selected profile is an author-estimated PV-corrected series.",
+    "units": "Preserve interval-average active power in watts; do not relabel it as watt-hours per interval."
+  },
+  "caveats": [
+    "The source article reports uneven household data availability, with gaps larger than one day left missing in the published files.",
+    "The authors report that gaps up to one day were linearly interpolated before publication; those source interpolations cannot be distinguished from direct measurements without external provenance.",
+    "For PV-own-consumption households, household active power may include PV feed-in or may be an author-estimated corrected profile; the chosen variable must be explicit.",
+    "This dataset extends residential household coverage; it does not validate GridWise performance for factories, commercial sites, or grid assets."
+  ],
+  "verification": {
+    "file_hash_source": "Zenodo record metadata",
+    "hash_algorithm_published": "MD5",
+    "sha256_note": "Local SHA-256 is recorded after the downloaded file matched Zenodo's published byte size and MD5."
+  }
+}

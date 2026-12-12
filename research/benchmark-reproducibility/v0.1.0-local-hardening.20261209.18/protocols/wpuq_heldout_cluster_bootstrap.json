@@ -1,0 +1,96 @@
+{
+  "protocol_id": "gridwise-wpuq-2019-heldout-household-bootstrap-v1",
+  "run_id": "wpuq-2019-heldout-bootstrap-seed20261203-50k",
+  "status": "reference outputs included; per-household input scores are generated locally, not bundled",
+  "input_source": "Output files from the five-fold household-held-out benchmark in wpuq_2019_household_heldout.json",
+  "input_files": [
+    "wpuq_2019_household_heldout_metrics.csv",
+    "wpuq_2019_household_heldout_folds.csv"
+  ],
+  "channels": [
+    "household",
+    "heat_pump"
+  ],
+  "candidate": "pooled_lag_calendar",
+  "baselines": [
+    "persistence",
+    "previous_24h"
+  ],
+  "paired_population": {
+    "scored_homes_per_channel": 34,
+    "folds": 5,
+    "scored_homes_per_fold": [
+      8,
+      8,
+      7,
+      6,
+      5
+    ],
+    "sampling_unit": "whole household",
+    "stratification": "resample within each fixed held-out fold, preserving its observed scored-home count",
+    "paired_methods_share_same_resampled_households": true
+  },
+  "bootstrap": {
+    "replicates": 50000,
+    "seed": 20261203,
+    "rng": "numpy.random.default_rng",
+    "primary_effect": "baseline per-home MAE minus candidate per-home MAE; positive favors candidate",
+    "point_estimate": "unweighted mean of paired per-home differences",
+    "interval": "percentile bootstrap",
+    "multiple_comparison_family": {
+      "size": 4,
+      "definition": "two baselines by two channels",
+      "method": "Bonferroni familywise adjustment",
+      "familywise_alpha": 0.05,
+      "central_per_contrast_interval_pct": 98.75,
+      "lower_percentile": 0.625,
+      "upper_percentile": 99.375
+    }
+  },
+  "required_validation": [
+    "Each metrics, folds, and reference input is capped at 1 MiB before copy; its detached snapshot records byte size and SHA-256 and is parsed through a read-only stream proxy.",
+    "A bounded CSV pre-scan enforces the exact schema and row count, at most 64 columns, and at most 4096 characters per field before pandas parsing.",
+    "34 complete paired homes in each channel",
+    "exactly five folds with scored-home counts 8/8/7/6/5",
+    "one held-out fold per home and same home-to-fold mapping across channels",
+    "aligned observed test-row counts across all three methods for each home",
+    "aligned training-row counts across all three methods per fold",
+    "reference contains exactly four unique channel/baseline keys and the approved complete aggregate schema",
+    "all reference numeric values are finite and all recorded estimates, intervals, counts, and settings match the run",
+    "compare all recorded estimates and interval bounds to the reference within 2e-9 W; compare descriptive relative improvement within 2e-9 percentage points; require metadata and count fields within 1e-12",
+    "reject a zero-mean baseline because descriptive relative improvement would be undefined",
+    "create the output directory privately with mode 0700 and atomically publish only to a fresh absent path outside the package",
+    "bundled reference is accepted only at its exact allowlisted package path; other in-package references are rejected",
+    "symlink and hardlink references are rejected; external references must be private regular single-link files"
+  ],
+  "claim_boundary": "Household-sampling uncertainty conditional on the five already-fitted fold models and fixed fold assignment. Does not include model-refit, fold-selection, dataset, site, year, or deployment uncertainty.",
+  "outputs": [
+    "wpuq_heldout_bootstrap_contrasts.csv (aggregate only)",
+    "wpuq_heldout_bootstrap_report.md",
+    "validation.json",
+    "run_manifest.json"
+  ],
+  "output_directory_policy": "Use a new absent path outside the shareable package. The runner writes into an owner-only 0700 staging directory and atomically publishes it without overwriting prior outputs.",
+  "local_candidate": {
+    "version": "0.1.0-local-hardening.20261209.12",
+    "source_files_sha256": {
+      "scripts/local_artifact_policy.py": "96559817a40d543ce55a904d49c67b8b411012d4c2f36292eda8d18906d7e665",
+      "scripts/reproduce_household_bootstrap.py": "dd60c03588ac047676848d0abef1ae8c244a9e47186e71c54a6b4b68dc53fbfb"
+    },
+    "csv_resource_limits": {
+      "max_bytes_each": 1048576,
+      "max_columns": 64,
+      "max_field_characters": 4096,
+      "exact_rows": {
+        "metrics": 204,
+        "folds": 10,
+        "reference": 4
+      }
+    },
+    "scope_note": "Candidate-only local file-policy hardening; each metrics, folds, and reference file is size-limited before snapshotting, then hashed and parsed from the same detached snapshot. Aggregate scoring is unchanged.",
+    "platform_requirement": "Linux with O_DIRECTORY, O_NOFOLLOW, dir_fd operations, renameat2(RENAME_NOREPLACE), and mounted procfs exposing /proc/self/fd; unsupported platforms or missing procfs fail closed.",
+    "input_snapshot_policy": "Inputs are copied to private detached snapshots with pinned byte size and SHA-256; parsing consumes the same snapshot through a read-only descriptor reopened via /proc/self/fd/<fd>, not the original pathname or inode."
+  },
+  "individual_level_outputs_in_package": false,
+  "reproduction_command": "python -B scripts/reproduce_household_bootstrap.py --metrics results/core-<new-run-id>/wpuq_2019_household_heldout_metrics.csv --folds results/core-<new-run-id>/wpuq_2019_household_heldout_folds.csv --reference reference/wpuq_heldout_bootstrap_reference.csv --output-dir results/bootstrap-<new-run-id> --bootstrap-resamples 50000 --seed 20261203"
+}

@@ -1,0 +1,7 @@
+channel,model,households_scored,macro_mean_household_mae_w,macro_median_household_mae_w,macro_mean_household_rmse_w,macro_median_household_rmse_w,households_better_than_persistence,households_better_than_previous_24h,mae_improvement_vs_persistence_pct
+heat_pump,persistence,34,798.53652690,604.70700313,1173.65753153,890.99474922,0,16,0.00000000
+heat_pump,previous_24h,34,801.02156365,635.71298290,1240.90989277,983.07496784,18,0,-0.31119888
+heat_pump,pooled_lag_calendar,34,670.78681468,529.82984049,944.93079160,725.00030381,28,32,15.99797979
+household,persistence,34,143.25354572,143.75359272,333.22751554,326.28681417,0,34,0.00000000
+household,previous_24h,34,251.80541072,231.91480028,513.11500020,491.70844543,0,0,-75.77604062
+household,pooled_lag_calendar,34,141.72415384,144.72174213,299.44833137,288.58012474,19,34,1.06761188

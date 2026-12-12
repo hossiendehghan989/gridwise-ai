@@ -1,0 +1,43 @@
+{
+  "all_methods_share_per_household_score_mask": true,
+  "bootstrap_resamples": 50000,
+  "channels": [
+    "household",
+    "heat_pump"
+  ],
+  "checks": [
+    "Input columns and non-null values verified.",
+    "No duplicate fold/channel/household/model score rows.",
+    "Every channel has 34 paired households across the three methods.",
+    "Each household belongs to exactly one of five fixed folds; both channels share the same fold assignment.",
+    "Observed test-row counts and training-row counts align across methods for each home.",
+    "Per-fold scored counts equal 8, 8, 7, 6, and 5.",
+    "Whole households, not time rows, are resampled within folds.",
+    "Bonferroni intervals use central 98.75% percentile bounds for four prespecified contrasts.",
+    "Relative MAE changes are descriptive point estimates only; no relative-improvement CI is reported."
+  ],
+  "family_size": 4,
+  "familywise_alpha": 0.05,
+  "fold_assignment_same_for_both_channels": true,
+  "households_paired_per_channel": 34,
+  "models": [
+    "persistence",
+    "previous_24h",
+    "pooled_lag_calendar"
+  ],
+  "no_household_id_is_written_to_aggregate_outputs": true,
+  "reference_check": {
+    "available": true,
+    "matched": true,
+    "max_abs_difference_w": 4.779110440722434e-11
+  },
+  "scored_households_by_fold": [
+    8,
+    8,
+    7,
+    6,
+    5
+  ],
+  "seed": 20261203,
+  "status": "passed"
+}

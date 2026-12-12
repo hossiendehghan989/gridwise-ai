@@ -1,0 +1,150 @@
+{
+  "schema": "gridwise-selected-evidence-provenance/v1",
+  "scope": "Selected local provenance records for four gap-relevant evaluations. This registry is not a runnable reproduction package or a complete catalogue. It contains no raw measurements, household identifiers, per-household scores, fold rosters, timestamps, prediction rows, or local filesystem paths.",
+  "evidence_items": [
+    {
+      "evidence_id": "ideal_frozen_wpuq_transfer",
+      "dataset": "IDEAL Household Energy Dataset",
+      "doi": "10.7488/ds/2836",
+      "source_url": "https://datashare.ed.ac.uk/handle/10283/3647",
+      "status": "completed_prediction_only_external_transfer",
+      "run_manifest_sha256": "063e9f41745b82fe566ed7c1beac1adab05916d9acc2360ffb97a31d2edd8e61",
+      "protocol_sha256": "a2a42360328541e97ee952d99773882587104eb8e5b024b4b68b9524907016d7",
+      "analysis_script_sha256": "819c282f511b68676152aec308425276355939460408f65e46f19018a3d05276",
+      "source_bundle_sha256": null,
+      "dataset_sha256": null,
+      "source_manifest_sha256": [
+        "92de39fbef5ab61f20e5229aaefa9384249f6a5f6b012a0651e177a134df0ea4",
+        "46756fceb6fdc6ee1ca19f752e57b5b04b288498a27183a8e5220a80968d5757"
+      ],
+      "git_revision": {
+        "commit": null,
+        "tree": null,
+        "working_tree_dirty": null
+      },
+      "unit_label": "homes",
+      "unit_count": 32,
+      "row_count": 254132,
+      "count_basis": "identical locked prediction rows across six frozen WPuQ models and two baselines",
+      "repeats": null,
+      "folds_per_repeat": null,
+      "split_count": null,
+      "bootstrap_replicates": 50000,
+      "bootstrap_seed": 42,
+      "aggregate_artifacts": [
+        {
+          "role": "aggregate_report",
+          "sha256": "6e149a0a1a303c5672b4de9704283ef37aa1a98b00910d17c4813564a3e95758"
+        },
+        {
+          "role": "equal_household_summary",
+          "sha256": "b162a6ac2a269ce7ff0aedc8055ba0eb6b8aeedc47aa90c84f4f6a86880a63bb"
+        }
+      ],
+      "claim_limitations": "Prediction-only transfer to one regional target sample, not cold start or a population estimate. The official DataShare API records the 15,863,138,394-byte archive and MD5 11e484d8eca21697c163721cf625c53e, but the full archive was not locally hash-verified. The two source-manifest hashes differ; all 32 pre-score-locked member files match their recorded sizes and SHA-256 values, supporting selected-payload identity but not full archive or manifest byte identity."
+    },
+    {
+      "evidence_id": "uci_appliances_single_building",
+      "dataset": "UCI Appliances Energy Prediction",
+      "doi": "10.24432/C5VC8G",
+      "source_url": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+      "status": "captured_run_manifest_dirty_worktree",
+      "run_manifest_sha256": "bcb7558205a6d7d1980d5dcd4c725c0048b0e07ccd42d3962750ec3b623f947a",
+      "protocol_sha256": null,
+      "analysis_script_sha256": null,
+      "source_bundle_sha256": "86ac2ed5072660af0b80dd16cde1d207a2d70f69f8c5287a7bbb379789d28242",
+      "dataset_sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+      "source_manifest_sha256": [
+        "1c97eb8876ed22bcf62292660ac31fe25fffae6a98fef2a09b41ae08bce0e055"
+      ],
+      "git_revision": {
+        "commit": "77d2c885e016b634aea0a64d00913a889eec9074",
+        "tree": "e527e387f1bd36b3ba35c96f29fc410e8e4e81bb",
+        "working_tree_dirty": true
+      },
+      "unit_label": "building",
+      "unit_count": 1,
+      "row_count": 19735,
+      "count_basis": "rows after leakage-aware feature construction and warm-up exclusion; chronological test rows: 3943",
+      "repeats": null,
+      "folds_per_repeat": null,
+      "split_count": null,
+      "bootstrap_replicates": null,
+      "bootstrap_seed": null,
+      "aggregate_artifacts": [],
+      "claim_limitations": "A captured manifest exists outside this package, but the recorded checkout was dirty; this is not a clean-commit reproduction claim. One building and one chronological split provide descriptive evidence only."
+    },
+    {
+      "evidence_id": "wpuq_repeated_20x5_two_seed_sensitivity",
+      "dataset": "WPuQ 2019 15-minute release",
+      "doi": "10.5281/zenodo.5642902",
+      "source_url": "https://zenodo.org/records/5642902",
+      "status": "completed_two_seed_refit_sensitivity",
+      "run_manifest_sha256": "484f0d58732e5bc2815245c92276fbd51cda814b621b5a8f0e293bfed5ad1e80",
+      "protocol_sha256": "ec27bf2068d148a3fd94696da7e3a70f43888a09db4883d21562a4c54d3cb5d4",
+      "analysis_script_sha256": null,
+      "source_bundle_sha256": null,
+      "dataset_sha256": "6d3a9f5ab6b829b2fe2692d9fc26c6c03b6480d9f5bbae4bc7eec30069f61271",
+      "source_manifest_sha256": [],
+      "git_revision": {
+        "commit": null,
+        "tree": null,
+        "working_tree_dirty": null
+      },
+      "unit_label": "scored_households",
+      "unit_count": 34,
+      "row_count": null,
+      "count_basis": "same 34 scoreable households across 20 repeated five-fold partitions",
+      "repeats": 20,
+      "folds_per_repeat": 5,
+      "split_count": 100,
+      "bootstrap_replicates": 50000,
+      "bootstrap_seed": 20261205,
+      "aggregate_artifacts": [
+        {
+          "role": "aggregate_model_summary",
+          "sha256": "ec183c2d1d0694b8adf6f9d41e77c27f8534f488848d0215f93dcce36e7cbfa1"
+        },
+        {
+          "role": "aggregate_paired_mae_contrasts",
+          "sha256": "4338d553db988feb06d18b25f33baaa961711ee2005297878fb94d3f6d6756d5"
+        }
+      ],
+      "claim_limitations": "WPuQ-only refit sensitivity on reused homes and partitions, with two training seeds; not independent-dataset validation or a full algorithmic uncertainty estimate."
+    },
+    {
+      "evidence_id": "storenet_source_audit_paused",
+      "dataset": "StoreNet smart-meter collection",
+      "doi": "10.6084/m9.figshare.c.6829134.v1",
+      "source_url": "https://doi.org/10.6084/m9.figshare.c.6829134.v1",
+      "status": "paused_before_scoring_semantics_unresolved",
+      "run_manifest_sha256": "9e672e2d01b2fd70db4ec92c40b5c66c576b39eb8a4c55fc9468f762bca7b232",
+      "protocol_sha256": null,
+      "analysis_script_sha256": null,
+      "source_bundle_sha256": null,
+      "dataset_sha256": null,
+      "source_manifest_sha256": [],
+      "git_revision": {
+        "commit": null,
+        "tree": null,
+        "working_tree_dirty": null
+      },
+      "unit_label": "homes",
+      "unit_count": 20,
+      "row_count": 10511880,
+      "count_basis": "distributed source rows inspected in source-only audit; no rows were scored",
+      "repeats": null,
+      "folds_per_repeat": null,
+      "split_count": null,
+      "bootstrap_replicates": null,
+      "bootstrap_seed": null,
+      "aggregate_artifacts": [
+        {
+          "role": "source_audit_pause_report",
+          "sha256": "d37eaee80f3c7dc1b4c62e54d8d9e061a6419c223546768c618ba7f22746ca2f"
+        }
+      ],
+      "claim_limitations": "Source-only audit; no model scoring, predictions, metrics, or bootstrap were run. Timestamp basis/time zone, daylight-saving treatment, interval boundary, and target aggregation semantics remain unresolved."
+    }
+  ]
+}

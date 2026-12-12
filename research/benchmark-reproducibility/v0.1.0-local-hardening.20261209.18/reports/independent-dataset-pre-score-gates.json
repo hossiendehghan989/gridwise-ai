@@ -1,0 +1,1371 @@
+{
+  "schema": "gridwise-independent-dataset-pre-score-gates/v1",
+  "candidate_version": "0.1.0-local-hardening.20261209.15",
+  "baseline_archive_sha256": "df112b0d9ba31672298046e815ac32777378d1010fa544cf1c2654557e669e23",
+  "screening_report_sha256": "f8094408cbb7ba1aa97ed3a93daca294beae1bb1309fb2a20491634f33748e48",
+  "screened_dataset_count": 10,
+  "evidence_notice": "Citation pointers below resolve to the exact SHA-256-pinned screening report; source-page response bytes were not captured in this package. Citation presence and in-package hashes are not independent proof of source authenticity or data semantics.",
+  "model_contract": {
+    "required_native_cadence_minutes": 15,
+    "target_semantics": "average active power per interval, expressed in W after an explicit direct unit conversion if needed",
+    "required_lags_samples": [
+      1,
+      4,
+      96
+    ],
+    "rolling_mean_samples": 4,
+    "calendar_timezone": "Europe/Berlin",
+    "timezone_or_dst_guessing_allowed": false,
+    "resampling_allowed": false,
+    "gap_filling_or_interpolation_allowed": false,
+    "target_substitution_allowed": false
+  },
+  "gate_definitions": [
+    {
+      "gate_id": "access_and_license",
+      "meaning": "Public access and license are sufficiently clear for the current repeatable, open candidate scope."
+    },
+    {
+      "gate_id": "official_release_identity",
+      "meaning": "An authoritative, versioned or otherwise stable release identity is documented."
+    },
+    {
+      "gate_id": "selected_artifact_digest_pinned",
+      "meaning": "The exact selected source file has its authoritative published digest and a local rehash recorded together."
+    },
+    {
+      "gate_id": "native_15_minute_cadence",
+      "meaning": "The chosen series is natively sampled at the required 15-minute cadence; resampling cannot satisfy this gate."
+    },
+    {
+      "gate_id": "target_semantics_and_unit",
+      "meaning": "The chosen target is compatible with interval-average active power in W under a documented, direct conversion."
+    },
+    {
+      "gate_id": "timezone_and_dst_semantics",
+      "meaning": "Source timestamp basis, timezone, DST gaps/folds, and deterministic Europe/Berlin feature construction are resolved."
+    },
+    {
+      "gate_id": "completeness_and_missingness",
+      "meaning": "Missing values, incomplete days, outages, and valid-window rules are documented and compatible with the frozen features."
+    },
+    {
+      "gate_id": "whole_home_scope_and_selection",
+      "meaning": "Whole-home or otherwise eligible independent unit identity and deterministic selection rules are defined."
+    },
+    {
+      "gate_id": "pre_score_protocol_frozen",
+      "meaning": "A source-specific target, selection, window, missingness, and transformation protocol is preregistered and hash-pinned before any score."
+    }
+  ],
+  "source_citations": [
+    {
+      "citation_id": "1",
+      "title": "Mendeley Data: Slovak 1,000-household dataset, version 2",
+      "url": "https://data.mendeley.com/datasets/pns69yxgrp/2"
+    },
+    {
+      "citation_id": "2",
+      "title": "Data in Brief: description and data dictionary for the Slovak household dataset",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10522930/"
+    },
+    {
+      "citation_id": "3",
+      "title": "Official Mendeley dataset API and file-level hashes",
+      "url": "https://data.mendeley.com/public-api/datasets/pns69yxgrp"
+    },
+    {
+      "citation_id": "4",
+      "title": "Zenodo: Swiss residential electricity load profiles, version 1",
+      "url": "https://zenodo.org/records/21398769"
+    },
+    {
+      "citation_id": "5",
+      "title": "ETH Zurich/EKZ: Swiss residential load dataset paper and data dictionary",
+      "url": "https://arxiv.org/pdf/2607.19294"
+    },
+    {
+      "citation_id": "6",
+      "title": "UK Data Service: Low Carbon London dataset record",
+      "url": "https://discover.ukdataservice.ac.uk/doi?sn=7857-1"
+    },
+    {
+      "citation_id": "7",
+      "title": "UK Data Service: Low Carbon London user guide",
+      "url": "https://doc.ukdataservice.ac.uk/doc/7857/mrdoc/pdf/7857_userguide.pdf"
+    },
+    {
+      "citation_id": "8",
+      "title": "London Datastore: smart-meter energy consumption data",
+      "url": "https://data.london.gov.uk/dataset/smartmeter-energy-consumption-data-in-london-households-vqm0d"
+    },
+    {
+      "citation_id": "9",
+      "title": "Australian Government: Ausgrid Solar Home Electricity Data catalog record",
+      "url": "https://data.gov.au/data/dataset/5ab48b70-5e99-47d3-9193-5c34a2676d93"
+    },
+    {
+      "citation_id": "10",
+      "title": "ISSDA Dataverse: CER Smart Metering Trial version and file metadata",
+      "url": "https://dataverse-ucd.4science.cloud/api/datasets/:persistentId/?persistentId=doi:10.7929/ISSDA/BX59EU"
+    },
+    {
+      "citation_id": "11",
+      "title": "ISSDA: research-purpose data request and license form",
+      "url": "https://www.ucd.ie/issda/t4media/ISSDA_Data_Request_Form_for_Research_Purposes_Pseudonymised_Datasets.docx"
+    },
+    {
+      "citation_id": "12",
+      "title": "Pecan Street: Dataport license options",
+      "url": "https://www.pecanstreet.org/dataport/licenses/"
+    },
+    {
+      "citation_id": "13",
+      "title": "Pecan Street: official February 2025 data sheet",
+      "url": "https://www.pecanstreet.org/wp-content/uploads/2025/02/Pecan-Street-Data-Sheet-Feb-2025.pdf"
+    },
+    {
+      "citation_id": "14",
+      "title": "UKERC Energy Data Centre: UK-DALE official record",
+      "url": "https://ukerc.rl.ac.uk/cgi-bin/dataDiscover.pl?Action=detail&dataid=7d78f943-f9fe-413b-af52-1816f9d968b0"
+    },
+    {
+      "citation_id": "15",
+      "title": "UK-DALE: official April 2017 release README",
+      "url": "https://data.ceda.ac.uk/edc/d1/7d78f943-f9fe-413b-af52-1816f9d968b0/documents/ReadMe_DALE-2017.html"
+    },
+    {
+      "citation_id": "16",
+      "title": "Harvard Dataverse: AMPds2 version 3.1 metadata and file checksum",
+      "url": "https://dataverse.harvard.edu/api/datasets/:persistentId/versions/3.1?persistentId=doi:10.7910/DVN/FIE0S4"
+    },
+    {
+      "citation_id": "17",
+      "title": "Scientific Data: AMPds2 dataset description",
+      "url": "https://www.nature.com/articles/sdata201637"
+    },
+    {
+      "citation_id": "18",
+      "title": "UMass Trace Repository: Smart* official dataset documentation",
+      "url": "https://traces.cs.umass.edu/docs/traces/smartstar/"
+    },
+    {
+      "citation_id": "19",
+      "title": "REDD: official dataset paper and sampling descriptions",
+      "url": "https://zicokolter.com/publications/kolter2011redd.pdf"
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "slovakia_1000_households_v2",
+      "display_name": "Slovak 1,000-household dataset, version 2",
+      "assessment": "conditional_unresolved_gates",
+      "score_permission": false,
+      "source_refs": [
+        "1",
+        "2",
+        "3"
+      ],
+      "report_lines": [
+        9,
+        11
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "pass",
+          "evidence_refs": [
+            "1",
+            "2"
+          ],
+          "report_lines": [
+            9
+          ],
+          "rationale": "The report identifies public access and CC BY 4.0."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "pass",
+          "evidence_refs": [
+            "1",
+            "3"
+          ],
+          "report_lines": [
+            9
+          ],
+          "rationale": "A version-2 record and official file-hash API are identified; this does not replace pinning the exact chosen payload."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "3"
+          ],
+          "report_lines": [
+            9,
+            11
+          ],
+          "rationale": "The selected file set and its official hashes have not yet been copied into a pre-score manifest with local rehashes."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "pass",
+          "evidence_refs": [
+            "2"
+          ],
+          "report_lines": [
+            9
+          ],
+          "rationale": "The report describes 96 native 15-minute active-power means per day."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "pass",
+          "evidence_refs": [
+            "2"
+          ],
+          "report_lines": [
+            9
+          ],
+          "rationale": "The target is described as mean active power in kW; direct multiplication by 1,000 yields W."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "unresolved",
+          "evidence_refs": [
+            "1",
+            "2"
+          ],
+          "report_lines": [
+            9,
+            11
+          ],
+          "rationale": "Local-versus-UTC meaning and DST gap/fold representation are undocumented."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "2"
+          ],
+          "report_lines": [
+            9,
+            11
+          ],
+          "rationale": "Incomplete days, nulls, missing days, and 96-slot continuity are undocumented."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "pass",
+          "evidence_refs": [
+            "2"
+          ],
+          "report_lines": [
+            9
+          ],
+          "rationale": "The report describes one whole-house consumption point per household."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "No source-specific pre-score protocol is frozen; scoring is explicitly paused."
+        }
+      ]
+    },
+    {
+      "dataset_id": "switzerland_residential_v1",
+      "display_name": "Swiss residential electricity load profiles, version 1",
+      "assessment": "conditional_unresolved_gates",
+      "score_permission": false,
+      "source_refs": [
+        "4",
+        "5"
+      ],
+      "report_lines": [
+        13,
+        15
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "pass",
+          "evidence_refs": [
+            "4"
+          ],
+          "report_lines": [
+            13
+          ],
+          "rationale": "The report records a public Zenodo release under CC BY 4.0."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "pass",
+          "evidence_refs": [
+            "4"
+          ],
+          "report_lines": [
+            13
+          ],
+          "rationale": "Zenodo v1 and official archive metadata are identified."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "4"
+          ],
+          "report_lines": [
+            13
+          ],
+          "rationale": "The exact selected archive is not locally rehashed and pinned in a pre-score manifest."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "pass",
+          "evidence_refs": [
+            "5"
+          ],
+          "report_lines": [
+            13
+          ],
+          "rationale": "The report describes 15-minute interval records."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "unresolved",
+          "evidence_refs": [
+            "5"
+          ],
+          "report_lines": [
+            13,
+            15
+          ],
+          "rationale": "Import, net-power, and whole-home-load target definitions remain undecided; the interval-energy conversion depends on that choice."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "pass",
+          "evidence_refs": [
+            "5"
+          ],
+          "report_lines": [
+            13
+          ],
+          "rationale": "The report defines interval-start timestamps in UTC, enabling deterministic timezone conversion."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "5"
+          ],
+          "report_lines": [
+            13,
+            15
+          ],
+          "rationale": "Meter-specific coverage, nulls, outages, and valid-window rules are not frozen."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "unresolved",
+          "evidence_refs": [
+            "5"
+          ],
+          "report_lines": [
+            13,
+            15
+          ],
+          "rationale": "The release includes mixed site/meter classes and no independent whole-home selection rule is fixed."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "Target, meter eligibility, and valid-window rules are not preregistered; scoring is explicitly paused."
+        }
+      ]
+    },
+    {
+      "dataset_id": "low_carbon_london",
+      "display_name": "Low Carbon London",
+      "assessment": "blocked_by_known_mismatch",
+      "score_permission": false,
+      "source_refs": [
+        "6",
+        "7",
+        "8"
+      ],
+      "report_lines": [
+        19
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "unresolved",
+          "evidence_refs": [
+            "6",
+            "7",
+            "8"
+          ],
+          "report_lines": [
+            19
+          ],
+          "rationale": "The UKDS safeguarded route and a separate London Datastore release have different access and license terms; the exact release to use is not resolved."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "unresolved",
+          "evidence_refs": [
+            "6",
+            "8"
+          ],
+          "report_lines": [
+            19
+          ],
+          "rationale": "The report distinguishes two releases and finds no official checksum for the reviewed record/guide."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "6",
+            "7",
+            "8"
+          ],
+          "report_lines": [
+            19
+          ],
+          "rationale": "No exact selected artifact and local rehash are pinned."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "fail",
+          "evidence_refs": [
+            "6",
+            "7",
+            "8"
+          ],
+          "report_lines": [
+            19
+          ],
+          "rationale": "The reviewed household release is half-hourly; resampling is outside the frozen 15-minute contract."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "fail",
+          "evidence_refs": [
+            "6",
+            "7",
+            "8"
+          ],
+          "report_lines": [
+            19
+          ],
+          "rationale": "The records are half-hourly interval kWh, not native 15-minute average active power in W."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "unresolved",
+          "evidence_refs": [
+            "6",
+            "7"
+          ],
+          "report_lines": [
+            19
+          ],
+          "rationale": "GMT is documented, but the required Europe/Berlin calendar and DST protocol is not fixed."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "7"
+          ],
+          "report_lines": [
+            19
+          ],
+          "rationale": "The report does not establish completeness and missingness rules compatible with the model."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "pass",
+          "evidence_refs": [
+            "6",
+            "8"
+          ],
+          "report_lines": [
+            19
+          ],
+          "rationale": "The sources describe household smart-meter consumption; this does not waive cadence or selection-protocol requirements."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "No eligible source-specific protocol is frozen."
+        }
+      ]
+    },
+    {
+      "dataset_id": "ausgrid_solar_home",
+      "display_name": "Ausgrid Solar Home Electricity Data",
+      "assessment": "blocked_by_known_mismatch",
+      "score_permission": false,
+      "source_refs": [
+        "9"
+      ],
+      "report_lines": [
+        20
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "pass",
+          "evidence_refs": [
+            "9"
+          ],
+          "report_lines": [
+            20
+          ],
+          "rationale": "The report records a public catalog entry and CC BY 3.0 AU."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "unresolved",
+          "evidence_refs": [
+            "9"
+          ],
+          "report_lines": [
+            20
+          ],
+          "rationale": "A currently downloadable, version-pinned file identity is not established."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "9"
+          ],
+          "report_lines": [
+            20
+          ],
+          "rationale": "No selected file and authoritative/local digest pair is pinned."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "fail",
+          "evidence_refs": [
+            "9"
+          ],
+          "report_lines": [
+            20
+          ],
+          "rationale": "The reviewed cadence is half-hourly, not native 15-minute."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "unresolved",
+          "evidence_refs": [
+            "9"
+          ],
+          "report_lines": [
+            20
+          ],
+          "rationale": "The exact target field and unit are not sufficiently established."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "unresolved",
+          "evidence_refs": [
+            "9"
+          ],
+          "report_lines": [
+            20
+          ],
+          "rationale": "Timezone and DST behavior are not pinned in the reviewed official record."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "9"
+          ],
+          "report_lines": [
+            20
+          ],
+          "rationale": "Completeness and missingness rules are not established in the report."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "unresolved",
+          "evidence_refs": [
+            "9"
+          ],
+          "report_lines": [
+            20
+          ],
+          "rationale": "The exact whole-home measurement and deterministic home-selection rule are not fixed."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "No source-specific protocol is frozen."
+        }
+      ]
+    },
+    {
+      "dataset_id": "cer_irish_smart_meter_trial",
+      "display_name": "CER Smart Metering Trial (Ireland)",
+      "assessment": "blocked_by_known_mismatch",
+      "score_permission": false,
+      "source_refs": [
+        "10",
+        "11"
+      ],
+      "report_lines": [
+        21
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "fail",
+          "evidence_refs": [
+            "10",
+            "11"
+          ],
+          "report_lines": [
+            21
+          ],
+          "rationale": "Access requires an approved request and the documented license has substantial restrictions."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "pass",
+          "evidence_refs": [
+            "10"
+          ],
+          "report_lines": [
+            21
+          ],
+          "rationale": "The report identifies a versioned DOI and official file MD5 metadata."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "10"
+          ],
+          "report_lines": [
+            21
+          ],
+          "rationale": "The actual authorized selection and local rehash are not recorded in this ledger."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "fail",
+          "evidence_refs": [
+            "10"
+          ],
+          "report_lines": [
+            21
+          ],
+          "rationale": "The data are half-hourly, not native 15-minute."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "fail",
+          "evidence_refs": [
+            "10"
+          ],
+          "report_lines": [
+            21
+          ],
+          "rationale": "The source is half-hourly interval kWh and does not match the frozen target cadence/semantics."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "unresolved",
+          "evidence_refs": [
+            "10",
+            "11"
+          ],
+          "report_lines": [
+            21
+          ],
+          "rationale": "The report does not establish the full timestamp and DST transformation protocol."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "10"
+          ],
+          "report_lines": [
+            21
+          ],
+          "rationale": "Completeness and missingness policy is not pinned."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "pass",
+          "evidence_refs": [
+            "10"
+          ],
+          "report_lines": [
+            21
+          ],
+          "rationale": "The trial includes household smart meters; this does not waive the access, cadence, or protocol gates."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "No source-specific protocol is frozen."
+        }
+      ]
+    },
+    {
+      "dataset_id": "pecan_street_dataport",
+      "display_name": "Pecan Street Dataport",
+      "assessment": "blocked_by_known_mismatch",
+      "score_permission": false,
+      "source_refs": [
+        "12",
+        "13"
+      ],
+      "report_lines": [
+        22
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "fail",
+          "evidence_refs": [
+            "12",
+            "13"
+          ],
+          "report_lines": [
+            22
+          ],
+          "rationale": "The free academic license is limited to eligible noncommercial research; other use requires a paid license, outside this open candidate scope."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "unresolved",
+          "evidence_refs": [
+            "13"
+          ],
+          "report_lines": [
+            22
+          ],
+          "rationale": "A version-pinned user-selected output with official checksum is not established."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "12",
+            "13"
+          ],
+          "report_lines": [
+            22
+          ],
+          "rationale": "No user-output artifact and official/local digest pair is pinned."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "pass",
+          "evidence_refs": [
+            "13"
+          ],
+          "report_lines": [
+            22
+          ],
+          "rationale": "The report identifies an official 15-minute product."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "unresolved",
+          "evidence_refs": [
+            "13"
+          ],
+          "report_lines": [
+            22
+          ],
+          "rationale": "The total-home target field, unit, and exact semantics are not sufficiently specified."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "unresolved",
+          "evidence_refs": [
+            "13"
+          ],
+          "report_lines": [
+            22
+          ],
+          "rationale": "Timezone and DST semantics are not sufficiently documented."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "13"
+          ],
+          "report_lines": [
+            22
+          ],
+          "rationale": "Missingness and completeness rules are not pinned."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "unresolved",
+          "evidence_refs": [
+            "13"
+          ],
+          "report_lines": [
+            22
+          ],
+          "rationale": "A deterministic eligible-household and whole-home target selection rule is not frozen."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "No eligible source-specific protocol is frozen."
+        }
+      ]
+    },
+    {
+      "dataset_id": "uk_dale",
+      "display_name": "UK-DALE",
+      "assessment": "blocked_by_known_mismatch",
+      "score_permission": false,
+      "source_refs": [
+        "14",
+        "15"
+      ],
+      "report_lines": [
+        23
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "pass",
+          "evidence_refs": [
+            "14",
+            "15"
+          ],
+          "report_lines": [
+            23
+          ],
+          "rationale": "The report records public access and CC BY 4.0."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "unresolved",
+          "evidence_refs": [
+            "14",
+            "15"
+          ],
+          "report_lines": [
+            23
+          ],
+          "rationale": "An archive record exists, but file-level official checksum/identity for the selected payload is not established."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "14",
+            "15"
+          ],
+          "report_lines": [
+            23
+          ],
+          "rationale": "The selected file is not pinned with a trusted digest and local rehash."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "fail",
+          "evidence_refs": [
+            "14",
+            "15"
+          ],
+          "report_lines": [
+            23
+          ],
+          "rationale": "The source samples at one-second cadence; aggregation would violate the no-resampling contract."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "pass",
+          "evidence_refs": [
+            "15"
+          ],
+          "report_lines": [
+            23
+          ],
+          "rationale": "Whole-home active power in W is documented, but the native cadence is incompatible."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "unresolved",
+          "evidence_refs": [
+            "14",
+            "15"
+          ],
+          "report_lines": [
+            23
+          ],
+          "rationale": "The report does not pin the needed timezone/DST conversion semantics."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "15"
+          ],
+          "report_lines": [
+            23
+          ],
+          "rationale": "A complete-day and missingness policy for the required protocol is not fixed."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "pass",
+          "evidence_refs": [
+            "15"
+          ],
+          "report_lines": [
+            23
+          ],
+          "rationale": "Whole-home records exist; deterministic eligible-home selection still belongs in a frozen protocol."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "No source-specific 15-minute protocol is frozen."
+        }
+      ]
+    },
+    {
+      "dataset_id": "ampds2_v3_1",
+      "display_name": "AMPds2, version 3.1",
+      "assessment": "blocked_by_known_mismatch",
+      "score_permission": false,
+      "source_refs": [
+        "16",
+        "17"
+      ],
+      "report_lines": [
+        24
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "pass",
+          "evidence_refs": [
+            "16",
+            "17"
+          ],
+          "report_lines": [
+            24
+          ],
+          "rationale": "The report records a public release under CC BY 4.0."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "pass",
+          "evidence_refs": [
+            "16"
+          ],
+          "report_lines": [
+            24
+          ],
+          "rationale": "A versioned Harvard Dataverse record and file MD5 metadata are identified."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "16"
+          ],
+          "report_lines": [
+            24
+          ],
+          "rationale": "The selected artifact's local rehash is not recorded in a pre-score manifest."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "fail",
+          "evidence_refs": [
+            "16",
+            "17"
+          ],
+          "report_lines": [
+            24
+          ],
+          "rationale": "The source cadence is one minute, not native 15-minute."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "fail",
+          "evidence_refs": [
+            "17"
+          ],
+          "report_lines": [
+            24
+          ],
+          "rationale": "The report describes instantaneous real power with VAR units, not average active power in W."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "unresolved",
+          "evidence_refs": [
+            "16",
+            "17"
+          ],
+          "report_lines": [
+            24
+          ],
+          "rationale": "Required timezone/DST semantics are not pinned."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "16",
+            "17"
+          ],
+          "report_lines": [
+            24
+          ],
+          "rationale": "Completeness and missingness rules compatible with the model are not established."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "unresolved",
+          "evidence_refs": [
+            "17"
+          ],
+          "report_lines": [
+            24
+          ],
+          "rationale": "No household-generalization selection protocol is frozen for the single-site source."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "No source-specific protocol is frozen."
+        }
+      ]
+    },
+    {
+      "dataset_id": "umass_smartstar",
+      "display_name": "UMass Smart* dataset",
+      "assessment": "blocked_by_known_mismatch",
+      "score_permission": false,
+      "source_refs": [
+        "18"
+      ],
+      "report_lines": [
+        25
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "unresolved",
+          "evidence_refs": [
+            "18"
+          ],
+          "report_lines": [
+            25
+          ],
+          "rationale": "The reviewed official documentation does not establish the needed license/access scope."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "unresolved",
+          "evidence_refs": [
+            "18"
+          ],
+          "report_lines": [
+            25
+          ],
+          "rationale": "An immutable release/file identity is not established in the reviewed source."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "18"
+          ],
+          "report_lines": [
+            25
+          ],
+          "rationale": "No authoritative file digest and local rehash pair is pinned."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "fail",
+          "evidence_refs": [
+            "18"
+          ],
+          "report_lines": [
+            25
+          ],
+          "rationale": "The source documents one-minute cadence, not native 15-minute."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "unresolved",
+          "evidence_refs": [
+            "18"
+          ],
+          "report_lines": [
+            25
+          ],
+          "rationale": "The exact target field and unit are not established."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "unresolved",
+          "evidence_refs": [
+            "18"
+          ],
+          "report_lines": [
+            25
+          ],
+          "rationale": "Timezone and DST semantics are not established."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "18"
+          ],
+          "report_lines": [
+            25
+          ],
+          "rationale": "Completeness and missingness rules are not established."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "unresolved",
+          "evidence_refs": [
+            "18"
+          ],
+          "report_lines": [
+            25
+          ],
+          "rationale": "Whole-home household scope and selection are not established."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "No source-specific protocol is frozen."
+        }
+      ]
+    },
+    {
+      "dataset_id": "redd",
+      "display_name": "REDD",
+      "assessment": "blocked_by_known_mismatch",
+      "score_permission": false,
+      "source_refs": [
+        "19"
+      ],
+      "report_lines": [
+        26
+      ],
+      "protocol": {
+        "frozen": false,
+        "protocol_id": null,
+        "sha256": null
+      },
+      "gates": [
+        {
+          "gate_id": "access_and_license",
+          "status": "unresolved",
+          "evidence_refs": [
+            "19"
+          ],
+          "report_lines": [
+            26
+          ],
+          "rationale": "The reviewed official path was unavailable and license/access scope remains unclear."
+        },
+        {
+          "gate_id": "official_release_identity",
+          "status": "unresolved",
+          "evidence_refs": [
+            "19"
+          ],
+          "report_lines": [
+            26
+          ],
+          "rationale": "A stable version identity is not established in the reviewed evidence."
+        },
+        {
+          "gate_id": "selected_artifact_digest_pinned",
+          "status": "unresolved",
+          "evidence_refs": [
+            "19"
+          ],
+          "report_lines": [
+            26
+          ],
+          "rationale": "No official checksum or local rehash is pinned."
+        },
+        {
+          "gate_id": "native_15_minute_cadence",
+          "status": "fail",
+          "evidence_refs": [
+            "19"
+          ],
+          "report_lines": [
+            26
+          ],
+          "rationale": "The source describes 15-kHz whole-home waveforms and circuit data at Hz rates, not native 15-minute intervals."
+        },
+        {
+          "gate_id": "target_semantics_and_unit",
+          "status": "fail",
+          "evidence_refs": [
+            "19"
+          ],
+          "report_lines": [
+            26
+          ],
+          "rationale": "The reviewed source provides high-frequency waveforms, not the required native interval-average active-power target."
+        },
+        {
+          "gate_id": "timezone_and_dst_semantics",
+          "status": "unresolved",
+          "evidence_refs": [
+            "19"
+          ],
+          "report_lines": [
+            26
+          ],
+          "rationale": "Timezone/DST semantics for the target protocol are not established."
+        },
+        {
+          "gate_id": "completeness_and_missingness",
+          "status": "unresolved",
+          "evidence_refs": [
+            "19"
+          ],
+          "report_lines": [
+            26
+          ],
+          "rationale": "Completeness and missingness rules are not established."
+        },
+        {
+          "gate_id": "whole_home_scope_and_selection",
+          "status": "pass",
+          "evidence_refs": [
+            "19"
+          ],
+          "report_lines": [
+            26
+          ],
+          "rationale": "Whole-home waveforms are described, but the source cadence and deterministic selection gates still block use."
+        },
+        {
+          "gate_id": "pre_score_protocol_frozen",
+          "status": "unresolved",
+          "evidence_refs": [],
+          "report_lines": [
+            30
+          ],
+          "rationale": "No source-specific protocol is frozen."
+        }
+      ]
+    }
+  ],
+  "decision": {
+    "scoring_allowed": false,
+    "eligible_dataset_count": 0,
+    "scored_dataset_count": 0,
+    "no_raw_data_bundled": true,
+    "reason": "Every candidate has at least one failed or unresolved gate, and no source-specific protocol is frozen. No independent dataset is approved for scoring."
+  }
+}

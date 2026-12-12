@@ -1,0 +1,77 @@
+{
+  "schema": "gridwise-claim-boundary-ledger/v1",
+  "candidate_version": "0.1.0-local-hardening.20261209.18",
+  "scope": "Candidate .18 carries forward the thirteen-source fail-closed screening and adds runtime timestamp-unit handling plus a pre-publication code-stability check. It does not change scoring or claim new independent-dataset evidence; approval and publication status are external to the archive.",
+  "claims": [
+    {
+      "claim_id": "wpuq_benchmark",
+      "status": "verified_prior_candidate_only",
+      "permitted_wording": "The five-fold WPuQ benchmark remains tied to its declared protocol and reference outputs; candidate .18 adds timestamp-unit decoding and runtime source-stability guards without changing scoring or the protected aggregate results.",
+      "limits": [
+        "The split holds out households from fitting but uses each test home's observed history for rolling one-step forecasts.",
+        "Results are specific to WPuQ and do not establish independent-dataset generalization."
+      ],
+      "evidence_refs": ["primary_wpuq_protocol", "prior_verification_record"]
+    },
+    {
+      "claim_id": "wpuq_bootstrap",
+      "status": "conditional_inference_only",
+      "permitted_wording": "Four paired comparisons were estimated using 50,000 household-clustered resamples stratified within the fixed five folds.",
+      "limits": [
+        "Intervals condition on fixed fitted fold models and fold assignment; they do not cover refit or fold-selection uncertainty.",
+        "The household-channel persistence contrast includes zero; no directional advantage is supported for that comparison."
+      ],
+      "evidence_refs": ["cluster_bootstrap_validation", "prior_verification_record"]
+    },
+    {
+      "claim_id": "external_dataset_generalization",
+      "status": "not_established",
+      "permitted_wording": "Historical one-way transfer summaries exist for REFIT, IDEAL, and ENERTALK; candidate .18 carries thirteen independent-source screenings and none cleared all pre-score provenance/protocol gates; no new independent-dataset evaluation was run.",
+      "limits": [
+        "Do not describe the historical transfer summaries as prospective or population-wide validation.",
+        "Do not describe the historical summaries as a fresh reproduction run.",
+        "No screened source is approved for scoring; do not infer performance from source availability or a conditional lead."
+      ],
+      "evidence_refs": ["external_evidence_registry", "prior_verification_record", "independent_dataset_pre_score_gates", "external_candidate_review_gates"]
+    },
+    {
+      "claim_id": "refit_source_identity",
+      "status": "unresolved",
+      "permitted_wording": "The REFIT institutional record lists October 2013 to June 2015, the official raw README says 2013–2014, and local Part2 timestamps span 2014-06-27 to 2015-07-10. The local archive digest matches a secondary mirror only; the institution publishes no archive checksum, so official byte identity is unproven.",
+      "limits": [
+        "Do not resolve the date mismatch by selecting one source as definitive.",
+        "Do not describe the mirror-published digest as an institutional checksum or claim official archive byte identity."
+      ],
+      "evidence_refs": ["refit_source_reconciliation", "prior_verification_record"]
+    },
+    {
+      "claim_id": "ideal_source_identity",
+      "status": "selected_members_verified_full_archive_identity_unproven",
+      "permitted_wording": "The IDEAL DataShare metadata snapshot reviewed in the 2026-12-09 provenance reassessment lists coverage from 2016-08-10 to 2018-06-30 and identifies household_sensors.zip as bitstream 32316855-78ab-4279-8543-2992b12d322f (15,863,138,394 bytes; repository MD5 11e484d8eca21697c163721cf625c53e). The full archive was not locally hash-verified. All 32 pre-score-locked member files match their recorded sizes and SHA-256 values, supporting selected-payload identity but not full archive or manifest equality.",
+      "limits": [
+        "Do not describe the official repository MD5 as recomputed over the full local archive.",
+        "Do not claim full archive or full manifest byte identity from the 32 selected-member checks."
+      ],
+      "evidence_refs": ["ideal_source_reconciliation", "prior_verification_record"]
+    },
+    {
+      "claim_id": "deployment_readiness",
+      "status": "not_established",
+      "permitted_wording": "The benchmark does not demonstrate deployment readiness.",
+      "limits": [
+        "No prospective operational evaluation is documented.",
+        "WPuQ alone does not establish broad external generalization."
+      ],
+      "evidence_refs": ["external_evidence_registry", "prior_verification_record"]
+    },
+    {
+      "claim_id": "storenet_scoring",
+      "status": "unscored",
+      "permitted_wording": "StoreNet performance is unscored; no model, prediction, or metric is reported.",
+      "limits": [
+        "Do not infer performance from dataset availability."
+      ],
+      "evidence_refs": ["storenet_source_audit_paused"]
+    }
+  ]
+}

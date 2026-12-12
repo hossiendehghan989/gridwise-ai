@@ -1,0 +1,271 @@
+{
+  "protocol_id": "gridwise-wpuq-2019-household-heldout-v1",
+  "run_id": "wpuq-2019-household-heldout-kfold5-cutoff-2019-10-20-seed42",
+  "package_version": "0.1.0-local-hardening.20261209.18",
+  "status": "hardening package derived from merged v0.1.0; approval and publication status are external to this archive",
+  "source_revision": {
+    "git_commit": "5233d244cd4345425543d7680d891655f90bf8ce",
+    "git_tree": "9bbcc42f9d1f24d8fde9b18f8a45ddfb1ec87d23",
+    "working_tree_dirty_at_captured_run": false,
+    "execution_completed_utc": "2026-12-05T16:14:30Z",
+    "source_bundle_sha256": "13d3b9eb21b3e4763aafe64ef8136d1b0d7cba88f42e6a845cfba9a0d621fcf5",
+    "source_files_sha256": {
+      "WPuQ_DATASET_MANIFEST.json": "6ba53b4a9288b10e3307800f4f23c979aa68a12639309d8e935ded98c4eb8139",
+      "download_wpuq.py": "e3a56f8cb0ec649eb675d98b6ff0a4cf2b806b65818e41a88b577ae3580ecf94",
+      "requirements-wpuq.txt": "45b7968593150fc1b8f3d0589d949e8ff275b33590bfbd252126cc36d16b6155",
+      "requirements.lock": "5cfe8471371f50b9fb55df4ff7071ab48a47306f85744b54111d63f4f8f928da",
+      "scripts/wpuq_household_heldout.py": "1f1a3df047227d77b7e0f49cf3601df2472fdf8c93dcde8f8c7b4d5c6ecf916b",
+      "src/provenance.py": "dd60e7d6a6289b0c44761070b3074e91993a5b3c9bd240dfdc1a5d2094f97fbc",
+      "src/wpuq_dataset.py": "2b1c2c7f0cd9bb9321a7f8a990528a4cd1aae8a54b7961a800e32facca3b0c8b"
+    }
+  },
+  "dataset": {
+    "name": "WPuQ household and heat-pump electrical load profiles",
+    "version": "2.0",
+    "record_doi": "10.5281/zenodo.5642902",
+    "record_url": "https://zenodo.org/records/5642902",
+    "paper_doi": "10.1038/s41597-022-01156-1",
+    "license": "CC BY 4.0",
+    "filename": "2019_data_15min.hdf5",
+    "resolution_minutes": 15,
+    "published_bytes": 459112136,
+    "published_md5": "f8971419fa5138c9e69be58a79e2e5a8",
+    "verified_sha256": "6d3a9f5ab6b829b2fe2692d9fc26c6c03b6480d9f5bbae4bc7eec30069f61271",
+    "included_in_package": false,
+    "download_verification": [
+      "byte size",
+      "MD5",
+      "SHA-256"
+    ]
+  },
+  "population_and_target": {
+    "observed_homes_in_selected_file": 37,
+    "channels": [
+      "household",
+      "heat_pump"
+    ],
+    "target_field": "author-defined P_TOT",
+    "target_unit": "W average active power per 15-minute interval",
+    "source_rows": 2592960,
+    "finite_source_rows": 2427070,
+    "missing_or_nan_source_rows": 165890,
+    "off_grid_timestamps": 0,
+    "households_scored_per_channel": 34,
+    "pv_policy": "Use author-defined P_TOT for household load; score heat-pump channel separately.",
+    "missing_data_policy": "Preserve source NaNs and gaps; no additional interpolation or upsampling; exclude unavailable target/features from fitting or scoring."
+  },
+  "split_and_leakage_controls": {
+    "fold_count": 5,
+    "random_state": 42,
+    "test_fraction_argument": 0.2,
+    "test_fraction_policy": "Only 0.2 is accepted; the benchmark uses a predeclared fixed cutoff, not a fraction-based split.",
+    "cutoff_utc": "2019-10-20T00:00:00Z",
+    "cutoff_policy": "Predeclared common UTC timestamp, independent of individual household timestamp extents.",
+    "fold_strategy": "KFold (PV stratification unavailable at requested fold count)",
+    "folds_are_household_grouped": true,
+    "scored_households_by_fold_and_channel": [
+      8,
+      8,
+      7,
+      6,
+      5
+    ],
+    "training_rows": "For each fold and channel, fit only on pre-cutoff rows from homes outside the held-out fold.",
+    "test_rows": "Post-cutoff observations from held-out homes only.",
+    "automated_guards": [
+      "assert train and held-out household ID sets do not overlap",
+      "assert every fold partitions the complete household roster",
+      "paired methods use the same complete-case test rows per held-out home",
+      "unit tests check deterministic folds, leakage prevention, fixed cutoff behavior, and imbalanced 33/4 category fallback",
+      "reject timezone-naive timestamps; require explicit UTC offsets before normalization",
+      "reject timestamps that are not exactly on the UTC 15-minute grid, including sub-microsecond offsets",
+      "write run artifacts to a new private staging directory and atomically publish without overwrite",
+      "Copy the HDF5 input to an anonymous size-bounded snapshot, pin its SHA-256 and size, verify official size/MD5/SHA-256 before parsing, reject external/soft links, aliases and cycles, enforce link-name and decoded-size budgets, then validate and load only from that read-only snapshot."
+    ],
+    "prediction_protocol": "Rolling one-step ahead; held-out-home lag features use observed history, including earlier observations in the test block.",
+    "claim_boundary": "Unseen-in-training household given observed recent meter history; not zero-history cold start, multi-step forecast, multiple-year validation, or deployment validation.",
+    "household_roster_included": false
+  },
+  "features": [
+    "lag_1_w",
+    "lag_4_w",
+    "lag_96_w",
+    "rolling_4_w",
+    "hour_sin",
+    "hour_cos",
+    "weekday_sin",
+    "weekday_cos",
+    "month"
+  ],
+  "feature_semantics": {
+    "cadence_minutes": 15,
+    "daily_lag_rows": 96,
+    "daily_lag_elapsed_minutes": 1440,
+    "calendar_timezone": "Europe/Berlin",
+    "rolling_mean": "previous four observations, shifted to avoid using the target row"
+  },
+  "model": {
+    "class": "sklearn.ensemble.HistGradientBoostingRegressor",
+    "max_iter": 100,
+    "learning_rate": 0.08,
+    "max_leaf_nodes": 15,
+    "l2_regularization": 1.0,
+    "early_stopping": false,
+    "random_state": 42
+  },
+  "baselines": {
+    "persistence": "previous 15-minute observation, lag_1_w",
+    "previous_24h": "same 15-minute interval one day earlier, lag_96_w"
+  },
+  "metrics": {
+    "per_household": [
+      "MAE",
+      "RMSE",
+      "bias"
+    ],
+    "primary_aggregation": "Macro-average per-household metrics with equal weight per household.",
+    "unit": "W"
+  },
+  "software": {
+    "python": "3.12.3",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1",
+    "h5py": "3.16.0"
+  },
+  "outputs": {
+    "aggregate_reference": "../outputs/wpuq_2019_household_heldout_summary.csv",
+    "fresh_run_outputs": [
+      "wpuq_2019_household_heldout_summary.csv",
+      "wpuq_2019_household_heldout_metrics.csv (local, household-level)",
+      "wpuq_2019_household_heldout_folds.csv",
+      "wpuq_2019_household_heldout_quality.csv",
+      "wpuq_2019_household_heldout_manifest.json"
+    ],
+    "fresh_run_output_files_not_bundled": true,
+    "output_directory_policy": "Use a new, absent path outside the package; create with owner-only 0700 permissions and publish atomically without overwriting prior runs."
+  },
+  "captured_run_command": "python scripts/wpuq_household_heldout.py --input data/wpuq/2019_data_15min.hdf5 --output-dir results/core --test-fraction 0.2 --folds 5 --seed 42 --cutoff-utc 2019-10-20T00:00:00Z",
+  "reproduction_command": "python -B scripts/wpuq_household_heldout.py --input ../gridwise-local-data/wpuq/2019_data_15min.hdf5 --output-dir ../gridwise-local-results/core-<new-run-id> --test-fraction 0.2 --folds 5 --seed 42 --cutoff-utc 2019-10-20T00:00:00Z",
+  "hour_encoding_sensitivity": {
+    "status": "optional sensitivity only; hour_only remains the primary protocol and default",
+    "primary_encoding": "hour_only",
+    "sensitivity_encoding": "quarter_hour",
+    "feature_difference": "hour_only uses integer Europe/Berlin local hour; quarter_hour uses local hour plus minute divided by 60",
+    "all_other_protocol_settings_held_fixed": true,
+    "paired_validation": {
+      "scored_households_per_channel": 34,
+      "fold_scored_household_counts": [
+        8,
+        8,
+        7,
+        6,
+        5
+      ],
+      "quality_and_fold_tables_identical": true,
+      "per_household_test_metadata_identical": true,
+      "exact_test_timestamp_masks_verified": true,
+      "household_channel_groups": 68,
+      "test_timestamps_across_groups": 451650
+    },
+    "bootstrap": {
+      "replicates": 50000,
+      "seed": 20261209,
+      "resampling_unit": "whole household, stratified within fixed held-out fold",
+      "multiple_comparison_family_size": 2,
+      "familywise_alpha": 0.05,
+      "percentiles_per_contrast": [
+        1.25,
+        98.75
+      ],
+      "uncertainty_scope": "conditional on the five fitted fold models and fixed fold assignment; excludes model-refit and fold-selection uncertainty"
+    },
+    "aggregate_results": [
+      {
+        "channel": "household",
+        "n_households": 34,
+        "hour_only_macro_mean_mae_w": 141.7241538435,
+        "quarter_hour_macro_mean_mae_w": 141.5564343494,
+        "paired_difference_hour_only_minus_quarter_hour_w": 0.1677194941,
+        "bonferroni_simultaneous_95pct_fwer_ci_w": [
+          0.0215589599,
+          0.3470962288
+        ],
+        "quarter_hour_household_wins": 21,
+        "ties": 0,
+        "quarter_hour_household_losses": 13
+      },
+      {
+        "channel": "heat_pump",
+        "n_households": 34,
+        "hour_only_macro_mean_mae_w": 670.7868146776,
+        "quarter_hour_macro_mean_mae_w": 673.7709209047,
+        "paired_difference_hour_only_minus_quarter_hour_w": -2.9841062271,
+        "bonferroni_simultaneous_95pct_fwer_ci_w": [
+          -5.04535275,
+          -1.3008376409
+        ],
+        "quarter_hour_household_wins": 8,
+        "ties": 0,
+        "quarter_hour_household_losses": 26
+      }
+    ],
+    "interpretation": "Effects are small in scale and point in opposite directions by channel; retain hour_only as primary/default and treat quarter_hour only as sensitivity."
+  },
+  "local_candidate": {
+    "version": "0.1.0-local-hardening.20261209.18",
+    "source_files_sha256": {
+      "WPuQ_DATASET_MANIFEST.json": "1ab932746aa3de153b1264c255d6df1a0b2105236a170c2eb39bb3e841fc6edf",
+      "download_wpuq.py": "c05b59463537061caba70fae2a1bbdbde5d2620b95bc035111edb5921758d967",
+      "scripts/build_package_manifest.py": "4ddfff7e79b1686c14a34a39d32426271bb7a4748a606acd0a956c65885db0b1",
+      "scripts/compare_wpuq_hour_encodings.py": "384bd239bd9e246cddc294092e1cf16efa0f4950522b2019384276b3539721e1",
+      "scripts/local_artifact_policy.py": "96559817a40d543ce55a904d49c67b8b411012d4c2f36292eda8d18906d7e665",
+      "scripts/validate_external_candidate_review.py": "ac76818811c8b325f310b02060c73d97184711a90e8fbb8bc6faa4a34fcfb5d1",
+      "scripts/validate_independent_dataset_gates.py": "a6556d79d9b6f3bb40dcfeca7549e96cfec770d263b68dcc87058cb31decd082",
+      "scripts/validate_package.py": "4cf298b396164ec1f3d1c6755040fb46ca88b283079bd05bbc6b513dfdfefca6",
+      "scripts/validate_wpuq_structure.py": "47923e87ddca20a513925d1f9fcb79efa300eabf8dd29038f4280a3d70506336",
+      "scripts/wpuq_household_heldout.py": "0747741c6812e5322ae080973c0ad2d65b2ce893685f4b4cea5edbcd28e1f20b",
+      "src/provenance.py": "364d8bd60a94fabfa0193a6df8ce719a7907fc387df44c1f675ce83e784a381b",
+      "src/strict_json.py": "bf2080d734b6a04aef08fe7b46f51fc51df6431d5129a29518d4e0c669618d64",
+      "src/wpuq_dataset.py": "4f5dc95699c679cacd6ed826c1d9d88127c1387b4e7aa1deaed79d1afd978a35",
+      "src/wpuq_io.py": "bd176eb77a05779a9b8caa5d972983a6c96ba488ad1c474ec95a1655d8fdf4c9"
+    },
+    "sensitive_outputs_outside_package": true,
+    "scope_note": "Local-only Linux file hardening with no-overwrite publication, immutable input snapshots, HDF5 link/resource guards, and package boundary validation. Timestamp decoding distinguishes Unix seconds, milliseconds, microseconds, and nanoseconds; the benchmark hashes its runtime source set before execution and refuses publication if those files change before commit. Scoring and bundled aggregate results remain unchanged.",
+    "platform_requirement": "Linux with O_DIRECTORY, O_NOFOLLOW, dir_fd operations, renameat2(RENAME_NOREPLACE), and mounted procfs exposing /proc/self/fd; unsupported platforms or missing procfs fail closed.",
+    "input_snapshot_policy": "Anonymous copied snapshot; source metadata is compared around the copy; SHA-256 and byte size are pinned; the official dataset digest is checked before HDF5 parsing; the HDF5 reader reopens /proc/self/fd/<fd> with a read-only descriptor.",
+    "run_source_hash_policy": "Hash the declared runtime source files before data loading; rehash before staged-output publication and fail closed if any pinned source differs.",
+    "source_pin_trust_limit": "In-package source pins and checksums are internal consistency checks, not authenticity against coordinated code-and-protocol edits; require an independently trusted archive digest or signature.",
+    "hdf5_resource_limits": {
+      "max_file_bytes": 1073741824,
+      "max_named_objects": 100000,
+      "max_hierarchy_depth": 64,
+      "max_decoded_dataset_bytes": 134217728,
+      "max_total_decoded_dataset_bytes": 2147483648,
+      "max_attributes_per_object": 128,
+      "max_total_attributes": 50000,
+      "max_attribute_name_bytes": 1024,
+      "max_attribute_bytes": 1048576,
+      "max_total_decoded_attribute_bytes": 67108864,
+      "max_link_name_bytes": 1024,
+      "max_total_link_name_bytes": 16777216,
+      "variable_length_attributes": {
+        "allowed_owner": "group",
+        "allowed_attribute_names": [
+          "measure_device",
+          "measure_range",
+          "unit"
+        ],
+        "allowed_type": "scalar byte strings",
+        "payload_policy": "opaque; never dereferenced",
+        "budget_accounting": "fixed-size HDF5 attribute storage descriptor only",
+        "all_other_forms": "rejected"
+      },
+      "group_hard_link_aliases_and_cycles": "rejected",
+      "dataset_hard_link_aliases": "rejected",
+      "allowed_links": "in-file hard links only",
+      "external_or_virtual_storage": "rejected"
+    },
+    "bootstrap_input_max_bytes_each": 1048576
+  }
+}

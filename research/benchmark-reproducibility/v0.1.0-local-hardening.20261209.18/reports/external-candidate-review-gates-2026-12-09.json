@@ -1,0 +1,151 @@
+{
+  "schema": "gridwise-independent-dataset-external-review-gates/v1",
+  "candidate_version": "0.1.0-local-hardening.20261209.16",
+  "parent_candidate_archive_sha256": "65610aeb6f232336c6c60c7b709c68ae75ad67ac23b5a4e019563b7909e49431",
+  "prior_ledger_path": "reports/independent-dataset-pre-score-gates.json",
+  "prior_ledger_sha256": "cede2c276953f66a0daec2e011cd1c6a06c320965c6b7e69bbc5d017043d6644",
+  "audit_report_path": "reports/external-candidate-review-2026-12-09.md",
+  "audit_report_sha256": "1ed299127f6f3d77e48fb1adbe6ab7930d3ba90c4998e205e8331556b65b90a7",
+  "cumulative_screened_source_count": 13,
+  "new_source_count": 3,
+  "scoring_policy": {
+    "all_required_gates_must_pass": true,
+    "source_specific_protocol_must_be_frozen_and_hash_pinned": true,
+    "selected_artifact_must_have_official_digest_and_local_rehash": true,
+    "scoring_before_all_pre_score_gates_pass": false,
+    "raw_external_data_bundled": false
+  },
+  "gate_definitions": [
+    {"gate_id": "access_and_license", "meaning": "Public access and selected-artifact license are sufficiently clear for the current open candidate scope."},
+    {"gate_id": "official_release_identity", "meaning": "An authoritative, versioned or stable release identity is documented."},
+    {"gate_id": "selected_artifact_digest_pinned", "meaning": "The selected artifact's official digest and a local rehash are both recorded."},
+    {"gate_id": "native_15_minute_cadence", "meaning": "The chosen series is natively sampled at 15 minutes; resampling cannot pass this gate."},
+    {"gate_id": "target_semantics_and_unit", "meaning": "The chosen target is interval-average active power in W under a documented direct conversion."},
+    {"gate_id": "timezone_and_dst_semantics", "meaning": "Timestamp basis and deterministic Europe/Berlin calendar construction are resolved."},
+    {"gate_id": "completeness_and_missingness", "meaning": "Missingness and valid-window rules are compatible with the frozen features and no-imputation contract."},
+    {"gate_id": "whole_home_scope_and_selection", "meaning": "Eligible whole-home measurement scope and deterministic unit selection are defined."},
+    {"gate_id": "pre_score_protocol_frozen", "meaning": "A source-specific target, selection, window, missingness, and transformation protocol is frozen and hash-pinned before scoring."}
+  ],
+  "artifacts": [
+    {
+      "dataset_id": "ecd_uy_thc_v1",
+      "release_identity": "Figshare article 14650521, version 1; DOI 10.6084/m9.figshare.14650521.v1",
+      "selected_artifact": "THC-preprocessed-files.tar.gz",
+      "size_bytes": 297088482,
+      "official_digest": {"algorithm": "MD5", "value": "c2388d21d91c1cf268d3e87d289d6f92"},
+      "local_rehash": null,
+      "selected_file_license": "CC0",
+      "collection_listing_license": "CC BY 4.0",
+      "license_note": "Record the selected file's CC0 metadata and preserve article/author attribution; do not conflate it with the collection-level CC BY 4.0 listing."
+    },
+    {
+      "dataset_id": "heapo_v1",
+      "release_identity": "Zenodo record 15056919, version 1; DOI 10.5281/zenodo.15056919",
+      "selected_artifact": "heapo_data.zip",
+      "size_bytes": 458317017,
+      "official_digest": {"algorithm": "MD5", "value": "2b92b0d52487e1a733c35ee59860450d"},
+      "local_rehash": null,
+      "selected_file_license": "CC BY 4.0",
+      "collection_listing_license": "CC BY 4.0",
+      "license_note": "The official release identifies CC BY 4.0; local artifact rehash has not been performed."
+    },
+    {
+      "dataset_id": "opsd_household_data_2020_04_15",
+      "release_identity": "Open Power System Data household_data release 2020-04-15",
+      "selected_artifact": "Published 15-minute household_data output; exact file identity not pinned in reviewed metadata",
+      "size_bytes": null,
+      "official_digest": null,
+      "local_rehash": null,
+      "selected_file_license": "CC BY 4.0",
+      "collection_listing_license": "CC BY 4.0",
+      "license_note": "The reviewed release is public, but no official checksum for the selected 15-minute output was identified."
+    }
+  ],
+  "datasets": [
+    {
+      "dataset_id": "ecd_uy_thc_v1",
+      "display_name": "ECD-UY Total Household Consumption (THC), Figshare v1",
+      "assessment": "conditional_unresolved_gates",
+      "score_permission": false,
+      "source_refs": ["1", "2", "3", "4"],
+      "report_lines": [9, 21],
+      "protocol": {"frozen": false, "protocol_id": null, "sha256": null},
+      "source_facts": {
+        "unit_scope": "Aggregated household/customer consumption, not appliance-level; collection methods and coverage are heterogeneous.",
+        "timestamp_semantics": "Epoch seconds; author code interprets them as seconds and uses America/Montevideo. Start-versus-end interval labeling remains unresolved.",
+        "target_semantics": "Active energy in kWh; W = kWh × 4,000 is physically valid only after the 15-minute interval meaning and target semantics are confirmed.",
+        "missingness": "The paper reports a daily completeness rule of at least 95%; the no-imputation valid-window and household-selection protocol is not frozen."
+      },
+      "gates": [
+        {"gate_id": "access_and_license", "status": "pass", "evidence_refs": ["2", "4"], "report_lines": [13], "rationale": "The selected Figshare file is labeled CC0; record the file-level license and retain attribution despite the collection-level CC BY 4.0 listing."},
+        {"gate_id": "official_release_identity", "status": "pass", "evidence_refs": ["2"], "report_lines": [13], "rationale": "The selected THC archive is identified in versioned Figshare article 14650521 v1."},
+        {"gate_id": "selected_artifact_digest_pinned", "status": "unresolved", "evidence_refs": ["2"], "report_lines": [13, 21], "rationale": "Official size and MD5 are recorded, but no local rehash of the selected archive has been performed."},
+        {"gate_id": "native_15_minute_cadence", "status": "pass", "evidence_refs": ["1"], "report_lines": [11, 15], "rationale": "The reviewed THC subset is described as 15-minute sampled; the source is not being resampled here."},
+        {"gate_id": "target_semantics_and_unit", "status": "unresolved", "evidence_refs": ["1", "2"], "report_lines": [13, 15], "rationale": "The field is active energy in kWh, and interval start/end semantics are not established; do not apply ×4,000 for scoring until both are resolved."},
+        {"gate_id": "timezone_and_dst_semantics", "status": "pass", "evidence_refs": ["1", "3"], "report_lines": [17], "rationale": "Epoch seconds and the authors' America/Montevideo parser resolve the instant basis; deterministic conversion to Europe/Berlin is possible. Interval labeling remains a separate unresolved target issue."},
+        {"gate_id": "completeness_and_missingness", "status": "unresolved", "evidence_refs": ["1"], "report_lines": [19, 21], "rationale": "Published daily coverage statistics do not define the benchmark's no-imputation windows or deterministic household inclusion rule."},
+        {"gate_id": "whole_home_scope_and_selection", "status": "unresolved", "evidence_refs": ["1", "2"], "report_lines": [11, 13], "rationale": "The profile is aggregate consumption, but eligible unit identity and a deterministic household selection protocol are not frozen."},
+        {"gate_id": "pre_score_protocol_frozen", "status": "unresolved", "evidence_refs": [], "report_lines": [21], "rationale": "No source-specific target, interval-label, window, missingness, and household-selection protocol is frozen and hash-pinned."}
+      ]
+    },
+    {
+      "dataset_id": "heapo_v1",
+      "display_name": "Heat Pump Electricity Consumption Dataset (HEAPO), v1",
+      "assessment": "conditional_unresolved_gates",
+      "score_permission": false,
+      "source_refs": ["5", "6"],
+      "report_lines": [23, 33],
+      "protocol": {"frozen": false, "protocol_id": null, "sha256": null},
+      "source_facts": {
+        "unit_scope": "The record reports 1,408 heat-pump households; the paper reports 1,407 households with 15-minute smart-meter profiles. Two-meter homes sum HeatPump and Other, but grid import excludes self-consumed PV.",
+        "timestamp_semantics": "UTC timestamps; interval start/end labeling is not explicit in reviewed evidence.",
+        "target_semantics": "15-minute interval energy in kWh; W = kWh × 4,000 is documented, but exact whole-home versus grid-import target and PV eligibility are unresolved.",
+        "missingness": "Missing or invalid periods can span full days or continuous periods; no no-imputation valid-window rule is frozen."
+      },
+      "gates": [
+        {"gate_id": "access_and_license", "status": "pass", "evidence_refs": ["5"], "report_lines": [25], "rationale": "The official Zenodo v1 record identifies open access and CC BY 4.0."},
+        {"gate_id": "official_release_identity", "status": "pass", "evidence_refs": ["5"], "report_lines": [25], "rationale": "Zenodo record 15056919 identifies the v1 release and selected archive."},
+        {"gate_id": "selected_artifact_digest_pinned", "status": "unresolved", "evidence_refs": ["5"], "report_lines": [25, 33], "rationale": "The official archive size and MD5 are recorded, but local rehash has not been performed."},
+        {"gate_id": "native_15_minute_cadence", "status": "pass", "evidence_refs": ["5", "6"], "report_lines": [27], "rationale": "The smart-meter profiles are natively 15-minute interval-energy observations."},
+        {"gate_id": "target_semantics_and_unit", "status": "unresolved", "evidence_refs": ["6"], "report_lines": [27, 29, 30], "rationale": "The documented conversion is valid for interval energy, but grid-import/PV coverage and the exact whole-home target are not resolved."},
+        {"gate_id": "timezone_and_dst_semantics", "status": "pass", "evidence_refs": ["6"], "report_lines": [27, 31], "rationale": "UTC timestamps provide a deterministic basis for Europe/Berlin calendar features; DST gaps/folds must remain those implied by the actual instants."},
+        {"gate_id": "completeness_and_missingness", "status": "unresolved", "evidence_refs": ["6"], "report_lines": [31, 33], "rationale": "The paper documents full-day and continuous missing periods, but the valid-window and no-imputation rules are not frozen."},
+        {"gate_id": "whole_home_scope_and_selection", "status": "unresolved", "evidence_refs": ["6"], "report_lines": [29, 33], "rationale": "Two-meter summation and PV self-consumption mean household eligibility and target selection must be defined before scoring."},
+        {"gate_id": "pre_score_protocol_frozen", "status": "unresolved", "evidence_refs": [], "report_lines": [33], "rationale": "No source-specific meter, PV, target, selection, window, and transformation protocol is frozen and hash-pinned."}
+      ]
+    },
+    {
+      "dataset_id": "opsd_household_data_2020_04_15",
+      "display_name": "Open Power System Data household_data, 2020-04-15",
+      "assessment": "blocked_by_known_mismatch",
+      "score_permission": false,
+      "source_refs": ["7", "8", "9", "10"],
+      "report_lines": [35, 43],
+      "protocol": {"frozen": false, "protocol_id": null, "sha256": null},
+      "source_facts": {
+        "unit_scope": "The release mixes households, businesses, and public buildings; grid_import and consumption differ for PV homes.",
+        "timestamp_semantics": "utc_timestamp is the interval-start instant in UTC; the published CE(S)T calendar is derived from Europe/Berlin.",
+        "target_semantics": "Published values are kWh and the selected 15-minute output is resampled from one-minute data; target compatibility is not established.",
+        "missingness": "Official processing fills gaps, including linear or prior-day fill; this conflicts with the no-imputation contract."
+      },
+      "gates": [
+        {"gate_id": "access_and_license", "status": "pass", "evidence_refs": ["7"], "report_lines": [37], "rationale": "The versioned public 2020-04-15 release is identified as CC BY 4.0."},
+        {"gate_id": "official_release_identity", "status": "pass", "evidence_refs": ["7", "8", "9"], "report_lines": [37, 41], "rationale": "The official dated release and its README, metadata, and processing materials are identified."},
+        {"gate_id": "selected_artifact_digest_pinned", "status": "unresolved", "evidence_refs": ["7", "8"], "report_lines": [39], "rationale": "No official checksum for the selected published 15-minute output was found; no local rehash exists."},
+        {"gate_id": "native_15_minute_cadence", "status": "fail", "evidence_refs": ["7", "9", "10"], "report_lines": [37, 38], "rationale": "The official 15-minute output is generated from one-minute measurements with resample('15min').last(), so it is not native 15-minute cadence."},
+        {"gate_id": "target_semantics_and_unit", "status": "fail", "evidence_refs": ["7", "10"], "report_lines": [39], "rationale": "Published energy values and their cumulative/processing semantics do not establish the required native interval-average active power target in W."},
+        {"gate_id": "timezone_and_dst_semantics", "status": "pass", "evidence_refs": ["8", "9", "10"], "report_lines": [41], "rationale": "The UTC interval-start timestamp and Europe/Berlin-derived CE(S)T field make the time basis explicit."},
+        {"gate_id": "completeness_and_missingness", "status": "fail", "evidence_refs": ["7", "8", "10"], "report_lines": [39], "rationale": "The official processing fills gaps, conflicting with the frozen prohibition on gap filling or interpolation."},
+        {"gate_id": "whole_home_scope_and_selection", "status": "unresolved", "evidence_refs": ["8", "9", "10"], "report_lines": [41], "rationale": "Mixed building types and the grid-import/consumption distinction prevent a frozen eligible whole-home selection rule."},
+        {"gate_id": "pre_score_protocol_frozen", "status": "unresolved", "evidence_refs": [], "report_lines": [43], "rationale": "The current contract cannot be satisfied without changing cadence and gap-fill rules; no pre-score protocol is frozen."}
+      ]
+    }
+  ],
+  "decision": {
+    "scoring_allowed": false,
+    "eligible_dataset_count": 0,
+    "scored_dataset_count": 0,
+    "no_raw_data_bundled": true,
+    "reason": "The three added reviews contain unresolved gates or known contract mismatches; together with the prior ten-source ledger, zero independent sources are eligible and none was scored."
+  }
+}
