@@ -6,7 +6,9 @@ The repository now exposes a small FastAPI service:
 
 - `GET /health` checks service and dataset availability.
 - `GET /quality` returns the data-quality report.
-- `POST /forecast` accepts `{ "horizon": 24 }` and returns a multi-horizon forecast with a 90% interval.
+- `POST /forecast` accepts `{ "horizon": 24, "issue_time": "2016-05-01T12:00:00" }`. `issue_time` is optional; when omitted, the latest timestamp in the loaded dataset is used. A supplied cutoff must not be later than the latest available observation, and its timezone awareness must match the dataset timestamps (the UCI source timestamps are naive; their real-world timezone is unresolved).
+- The response includes a transparent level-reversion forecast and `lower_heuristic_wh` / `upper_heuristic_wh` descriptive bands. These bands are not calibrated prediction intervals and have no stated coverage guarantee.
+- A timestamp cutoff prevents later-dated rows from entering the heuristic, but it does not establish sensor publication latency, ingestion freshness, or operational availability of the source data.
 
 Run locally with:
 

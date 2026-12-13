@@ -1,0 +1,11 @@
+{
+  "rows": 3942,
+  "hist_gradient_boosting_mae_wh": 41.63101828812856,
+  "hist_gradient_boosting_rmse_wh": 67.74026452308911,
+  "hist_gradient_boosting_bias_wh": 22.461618411352166,
+  "persistence_mae_wh": 26.527143581938102,
+  "primary_gain_persistence_minus_model_mae_wh": -15.103874706190457,
+  "chronological": true,
+  "schedule_rows": 6888,
+  "schedule_constraints_passed": true
+}

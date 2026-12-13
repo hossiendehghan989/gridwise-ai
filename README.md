@@ -13,8 +13,9 @@
 
 The project is built for people who want to inspect the full path from **data → model → constraint → decision**. Its core benchmark uses the public UCI Appliances Energy Prediction dataset as a reproducible residential testbed—not as evidence of performance on other homes, factories, or grid assets.
 
-> **Try the live browser demo:** [GridWise AI on Hugging Face](https://huggingface.co/spaces/hossien1381/gridwise-ai). This separate static Space displays a fixed historical UCI benchmark snapshot from one home in Belgium and runs its schedule optimizer in the browser; it does not train models or provide live inference. It is not the separate WPuQ study described below.
-> **Evaluation evidence:** [Results and claim boundaries](EVALUATION_EVIDENCE.md) for the separate offline studies.
+> **Currently published browser demo:** [GridWise AI on Hugging Face](https://huggingface.co/spaces/hossien1381/gridwise-ai). It remains at its recorded revision until the local candidate is reviewed and approved.
+> **Local paired candidate:** the existing Space candidate now displays a fixed UCI next-record study and retains the historical same-row snapshot separately. It is static, does not fit models or provide live forecasts, and has not been published.
+> **Evaluation evidence:** [Results and claim boundaries](EVALUATION_EVIDENCE.md), including the separate next-record follow-up and offline WPuQ/IDEAL studies.
 
 > **Scope note:** this repository is a serious research prototype, not a claim of production readiness. Tariffs, carbon signals, and equipment constraints are illustrative and must be replaced and validated before operational use.
 
@@ -42,9 +43,9 @@ Most forecasting projects stop at *“what will demand be?”* GridWise asks the
 | **Optimize** | Solves a constrained linear program for flexible load, power caps, peak demand, price, and carbon signals. |
 | **Deliver** | Provides a Streamlit decision dashboard, FastAPI endpoints, Docker support, tests, and GitHub Actions CI. |
 
-## Validated results
+## Historical UCI benchmark: same-record estimate, not next-step forecast
 
-The benchmark uses the final **20% of the time-ordered dataset** as an out-of-sample holdout. No random shuffling is used.
+The historical code pairs each feature row with `Appliances` from that same timestamp. Its predictors include contemporaneous measured weather, indoor sensors and lighting as well as past-demand features. Their availability at a real forecast issuance time has not been established. The final **20% of the time-ordered dataset** is held out chronologically, but this does not turn the task into a next-record forecast. The scores below are retained as a historical same-record snapshot, not verified next-step results.
 
 | Model | MAE (Wh) | RMSE (Wh) | R² | MAPE |
 | --- | ---: | ---: | ---: | ---: |
@@ -57,9 +58,17 @@ The benchmark uses the final **20% of the time-ordered dataset** as an out-of-sa
 
 At the dataset's 10-minute cadence, “same hour yesterday” uses a 144-observation lag (24 × 6). The separate 24-observation model feature represents four hours, not one day.
 
+The learned model and lag-only baselines use different information sets, so the table is not a like-for-like deployment-time forecast comparison.
+
 **Scheduling scenario:** the optimizer preserves a **1,200 Wh** flexible-energy budget and reduces the combined demand peak by **100 Wh** under a **300 Wh per-period cap**.
 
-The benchmark is intentionally nuanced: the naive previous-reading baseline has lower MAE, while Gradient Boosting has the best RMSE and R². Model choice depends on the operational cost of different errors—not on a single leaderboard number.
+The historical metric snapshot shows rankings that differ by metric, but does not establish operational superiority. A valid deployment comparison must share a declared issuance-time information set and target lead across candidates, then use a domain-specific cost function.
+
+## Separate UCI next-record follow-up
+
+A distinct fixed-configuration study predicts `Appliances[t+1]` using origin-row inputs and target history through `t`; it does not use measured covariates from the target row. On the same one-home UCI dataset's final 3,942 chronological targets, the GridWise HistGradientBoosting MAE is **41.63 Wh**, versus **26.53 Wh** for persistence. The paired contrast `persistence MAE − model MAE` is **−15.10 Wh** (one-day moving-block 95% interval **[−19.54, −11.23] Wh**); negative values favor persistence. This is one-home temporal evidence, not independent-dataset validation or proof of real-time feature availability. Timestamp timezone, interval boundaries, and sensor latency remain unresolved.
+
+The historical same-row scores above remain unchanged. The separate [next-record study package](research/uci-next-record-v1/README.md) includes the protocol, code, fixed model results, row-level predictions, hashes, and artifact-consistency receipts.
 
 ## Separate WPuQ household study
 
@@ -111,6 +120,8 @@ The data is downloaded from the [UCI Machine Learning Repository](https://archiv
 pytest -q
 python validate.py
 ```
+
+The default pytest command and root CI job cover the application tests under `tests/` only. The [WPuQ reproducibility package](research/benchmark-reproducibility/v0.1.0/README.md) has its own pinned `requirements.lock`, an additional `requirements-wpuq.txt` dependency for dataset access, and a separate package test suite; follow its README for the isolated install, test, and validation commands. Root test results do not represent those package checks.
 
 ### 4. Launch the dashboard
 
@@ -165,6 +176,7 @@ Selected observations are documented in [`RESEARCH_REPORT.md`](RESEARCH_REPORT.m
 ├── validate.py                    # Benchmark and optimization checks
 ├── research_experiment.py        # UCI walk-forward and sensitivity experiments
 ├── research/wpuq-2019-seed-sensitivity/ # Separate WPuQ report, protocol, and audit outputs
+├── research/uci-next-record-v1/    # UCI next-record protocol, code, metrics, and audit receipts
 ├── src/
 │   ├── energy_optimizer.py        # Features, models, metrics, and scheduler
 │   └── advanced.py                # Validation, intervals, explainability, robust scheduling

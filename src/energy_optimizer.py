@@ -23,6 +23,24 @@ class ForecastResult:
     test_size: int
 
 
+def _validate_regular_timestamps(values, expected_interval: pd.Timedelta | None = None) -> pd.DatetimeIndex:
+    """Require an ordered, unique, regular timestamp grid."""
+    try:
+        timestamps = pd.DatetimeIndex(pd.to_datetime(values, errors="raise"))
+    except (TypeError, ValueError, OverflowError) as exc:
+        raise ValueError("date values must be valid, consistently typed timestamps") from exc
+    if timestamps.empty or timestamps.hasnans:
+        raise ValueError("date values must contain at least one non-missing timestamp")
+    if not timestamps.is_monotonic_increasing or timestamps.has_duplicates:
+        raise ValueError("timestamps must be strictly increasing and unique")
+    intervals = timestamps[1:] - timestamps[:-1]
+    if len(intervals) and not np.all(intervals == intervals[0]):
+        raise ValueError("timestamps must form a regular interval grid")
+    if expected_interval is not None and len(intervals) and not np.all(intervals == expected_interval):
+        raise ValueError(f"timestamps must use the expected {expected_interval} cadence")
+    return timestamps
+
+
 def load_dataset(path: str | Path) -> pd.DataFrame:
     """Load and chronologically sort the UCI energy dataset."""
     df = pd.read_csv(path)
@@ -30,13 +48,23 @@ def load_dataset(path: str | Path) -> pd.DataFrame:
     missing = required.difference(df.columns)
     if missing:
         raise ValueError(f"Dataset is missing required columns: {sorted(missing)}")
-    df["date"] = pd.to_datetime(df["date"])
-    return df.sort_values("date").reset_index(drop=True)
+    df["date"] = pd.to_datetime(df["date"], errors="raise")
+    df = df.sort_values("date").reset_index(drop=True)
+    _validate_regular_timestamps(df["date"], expected_interval=pd.Timedelta(minutes=10))
+    return df
 
 
 def build_features(df: pd.DataFrame) -> tuple[pd.DataFrame, pd.Series, list[str]]:
-    """Create leakage-aware calendar, weather, and historical demand features."""
+    """Build features paired with the same timestamp's target.
+
+    Calendar and measured weather/sensor columns are contemporaneous inputs,
+    whose availability at an issuance time is not established. Demand lags and
+    rolling features use only preceding target values. This legacy builder is
+    for retrospective same-record estimation, not a next-record forecast.
+    """
     data = df.copy()
+    data["date"] = pd.to_datetime(data["date"], errors="raise")
+    _validate_regular_timestamps(data["date"])
     data["hour"] = data["date"].dt.hour
     data["day_of_week"] = data["date"].dt.dayofweek
     data["month"] = data["date"].dt.month
@@ -71,7 +99,11 @@ def _metrics(actual: pd.Series, predicted: pd.Series) -> dict[str, float]:
 
 
 def train_forecaster(df: pd.DataFrame, test_fraction: float = 0.2) -> ForecastResult:
-    """Train the primary model using a chronological holdout."""
+    """Fit a same-record estimator and score a chronological holdout.
+
+    The holdout preserves temporal order, but same-row measured covariates mean
+    the resulting score is not evidence of a next-record forecast.
+    """
     X, y, features = build_features(df)
     split = int(len(X) * (1 - test_fraction))
     model = HistGradientBoostingRegressor(
@@ -87,7 +119,11 @@ def train_forecaster(df: pd.DataFrame, test_fraction: float = 0.2) -> ForecastRe
 
 
 def benchmark_models(df: pd.DataFrame, test_fraction: float = 0.2) -> tuple[pd.DataFrame, ForecastResult]:
-    """Compare naive baselines and tree models on exactly the same time holdout."""
+    """Compare methods on one chronological same-record target holdout.
+
+    Methods may use different information sets; this historical comparison is
+    not a controlled next-record forecasting benchmark.
+    """
     X, y, _features = build_features(df)
     split = int(len(X) * (1 - test_fraction))
     dates = df.loc[X.index, "date"]
@@ -105,12 +141,18 @@ def benchmark_models(df: pd.DataFrame, test_fraction: float = 0.2) -> tuple[pd.D
         pred = pd.Series(model.predict(X.iloc[split:]), index=dates.iloc[split:])
         rows.append({"model": name, **_metrics(actual, pred)})
     raw = df.set_index("date")["Appliances"].loc[dates]
+    # At ten-minute cadence, 144 observations represent the same hour yesterday;
+    # the model's separate appliances_lag_24 feature is only four hours.
     for name, series in {
         "Naive · previous reading": raw.shift(1).loc[dates.iloc[split:]],
-        "Naive · same hour yesterday": raw.shift(24).loc[dates.iloc[split:]],
+        "Naive · same hour yesterday": raw.shift(144).loc[dates.iloc[split:]],
         "Naive · rolling mean": raw.shift(1).rolling(6).mean().loc[dates.iloc[split:]],
     }.items():
-        aligned = series.reindex(actual.index).dropna()
+        aligned = series.reindex(actual.index)
+        # Keep the comparison on the shared holdout; omit a baseline if its
+        # history is too short for every scored target row.
+        if aligned.isna().any():
+            continue
         rows.append({"model": name, **_metrics(actual.loc[aligned.index], aligned)})
     result = train_forecaster(df, test_fraction)
     table = pd.DataFrame(rows).sort_values("mae_wh").reset_index(drop=True)
@@ -126,24 +168,43 @@ def optimize_schedule(
     price_weight: float = 0.25,
     carbon_weight: float = 0.15,
 ) -> dict[str, np.ndarray | float]:
-    """Minimize peak plus price/carbon cost under energy and power constraints."""
+    """Minimize peak and signal cost; all demand/budget/cap values are Wh per period."""
     demand = np.asarray(predicted_demand, dtype=float)
     if demand.ndim != 1 or len(demand) < 2 or np.any(~np.isfinite(demand)):
         raise ValueError("predicted_demand must be a finite one-dimensional array with at least 2 periods")
+    if np.any(demand < 0):
+        raise ValueError("predicted_demand cannot contain negative energy values")
+    try:
+        flexible_energy_wh = float(flexible_energy_wh)
+        max_power_wh = float(max_power_wh)
+        price_weight = float(price_weight)
+        carbon_weight = float(carbon_weight)
+    except (TypeError, ValueError) as exc:
+        raise ValueError("budget, cap, and signal weights must be numeric") from exc
+    if not np.isfinite([flexible_energy_wh, max_power_wh, price_weight, carbon_weight]).all():
+        raise ValueError("budget, cap, and signal weights must be finite")
     n = len(demand)
     price = np.ones(n) if price is None else np.asarray(price, dtype=float)
     carbon = np.ones(n) if carbon_intensity is None else np.asarray(carbon_intensity, dtype=float)
-    if len(price) != n or len(carbon) != n:
-        raise ValueError("price and carbon_intensity must match the demand horizon")
+    if price.ndim != 1 or carbon.ndim != 1 or len(price) != n or len(carbon) != n:
+        raise ValueError("price and carbon_intensity must be one-dimensional and match the demand horizon")
+    if np.any(~np.isfinite(price)) or np.any(~np.isfinite(carbon)):
+        raise ValueError("price and carbon_intensity must contain only finite values")
     if flexible_energy_wh <= 0 or max_power_wh <= 0 or flexible_energy_wh > n * max_power_wh:
         raise ValueError("flexible_energy_wh must fit within the horizon and power cap")
+    if price_weight < 0 or carbon_weight < 0:
+        raise ValueError("price_weight and carbon_weight cannot be negative")
 
     def normalize(values: np.ndarray) -> np.ndarray:
         span = values.max() - values.min()
+        if not np.isfinite(span):
+            raise ValueError("signal range is too large to normalize safely")
         return (values - values.min()) / span if span > 0 else np.zeros_like(values)
 
     # x = flexible load per period; z = total-demand peak auxiliary variable.
     objective = np.r_[price_weight * normalize(price) + carbon_weight * normalize(carbon), 1.0]
+    if np.any(~np.isfinite(objective)):
+        raise ValueError("weighted objective must remain finite")
     a_ub = np.zeros((n, n + 1))
     for i in range(n):
         a_ub[i, i] = 1.0

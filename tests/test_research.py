@@ -1,4 +1,6 @@
 import numpy as np
+import pandas as pd
+import pytest
 
 from src.research import feature_ablation, quantile_prediction_interval, scheduling_sensitivity, walk_forward_evaluation
 from tests.test_energy_optimizer import sample_frame
@@ -9,6 +11,23 @@ def test_walk_forward_evaluation_is_chronological():
     assert len(result) == 3
     assert (result["train_observations"].diff().dropna() > 0).all()
     assert (result["test_observations"] > 0).all()
+    assert result["test_start_position"].iloc[0] == result["train_observations"].iloc[0]
+    assert result["test_end_position_exclusive"].iloc[-1] == 72
+    assert np.array_equal(
+        result["test_start_position"].to_numpy()[1:],
+        result["test_end_position_exclusive"].to_numpy()[:-1],
+    )
+    assert result["test_observations"].sum() == 36
+    assert (pd.to_datetime(result["test_start_time"]) > pd.to_datetime(result["train_end_time"])).all()
+
+
+def test_walk_forward_rejects_impossible_fold_contracts():
+    with pytest.raises(ValueError, match="positive integer"):
+        walk_forward_evaluation(sample_frame(96), folds=0)
+    with pytest.raises(ValueError, match="strictly between"):
+        walk_forward_evaluation(sample_frame(96), min_train_fraction=1.0)
+    with pytest.raises(ValueError, match="cannot exceed"):
+        walk_forward_evaluation(sample_frame(96), folds=40, min_train_fraction=0.5)
 
 
 def test_quantile_interval_returns_ordered_predictions():

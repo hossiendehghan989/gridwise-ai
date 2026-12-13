@@ -1,6 +1,8 @@
 import numpy as np
 import pandas as pd
+from sklearn.dummy import DummyRegressor
 
+import src.energy_optimizer as energy_optimizer
 from src.energy_optimizer import build_features, optimize_schedule
 
 
@@ -26,6 +28,28 @@ def test_feature_builder_has_cyclical_time_features():
     assert "dow_cos" in features
     assert "appliances_lag_24" in features
     assert "appliances_roll_6" in features
+
+
+def test_same_hour_yesterday_baseline_uses_144_ten_minute_observations(monkeypatch):
+    def model_factory(**_kwargs):
+        return DummyRegressor(strategy="mean")
+
+    monkeypatch.setattr(energy_optimizer, "HistGradientBoostingRegressor", model_factory)
+    monkeypatch.setattr(energy_optimizer, "ExtraTreesRegressor", model_factory)
+    monkeypatch.setattr(energy_optimizer, "RandomForestRegressor", model_factory)
+
+    frame = sample_frame(n=240)
+    frame["date"] = pd.date_range("2016-01-01", periods=len(frame), freq="10min")
+    table, result = energy_optimizer.benchmark_models(frame)
+
+    readings = frame.set_index("date")["Appliances"]
+    daily_lag = readings.shift(144).reindex(result.actual.index)
+    four_hour_lag = readings.shift(24).reindex(result.actual.index)
+    observed_mae = table.loc[table["model"] == "Naive · same hour yesterday", "mae_wh"].iloc[0]
+
+    assert daily_lag.notna().all()
+    assert np.isclose(observed_mae, np.mean(np.abs(result.actual - daily_lag)))
+    assert not np.isclose(observed_mae, np.mean(np.abs(result.actual - four_hour_lag)))
 
 
 def test_optimizer_preserves_flexible_energy_and_caps_load():

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 
 import numpy as np
 import pandas as pd
@@ -16,6 +17,7 @@ class DataQualityReport:
     rows: int
     columns: int
     duplicate_timestamps: int
+    irregular_intervals: int
     missing_cells: int
     negative_target_rows: int
     cadence_minutes: float | None
@@ -27,40 +29,126 @@ def validate_dataset(df: pd.DataFrame) -> DataQualityReport:
     missing_columns = required.difference(df.columns)
     if missing_columns:
         raise ValueError(f"Missing required columns: {sorted(missing_columns)}")
-    timestamps = pd.to_datetime(df["date"])
-    diffs = timestamps.sort_values().diff().dropna().dt.total_seconds().div(60)
-    cadence = float(diffs.median()) if len(diffs) else None
+    timestamps = pd.DatetimeIndex(pd.to_datetime(df["date"], errors="raise"))
+    diffs = timestamps[1:] - timestamps[:-1]
+    cadence = float(np.median(diffs.total_seconds() / 60)) if len(diffs) else None
+    irregular = int((diffs != pd.Timedelta(minutes=10)).sum())
     missing = int(df.isna().sum().sum())
     negative = int((df["Appliances"] < 0).sum())
+    duplicates = int(timestamps.duplicated().sum())
     report = DataQualityReport(
         rows=len(df), columns=len(df.columns),
-        duplicate_timestamps=int(timestamps.duplicated().sum()),
+        duplicate_timestamps=duplicates, irregular_intervals=irregular,
         missing_cells=missing, negative_target_rows=negative,
         cadence_minutes=cadence,
-        passed=not missing_columns and missing == 0 and negative == 0 and timestamps.is_monotonic_increasing,
+        passed=(
+            not missing_columns and missing == 0 and negative == 0 and duplicates == 0
+            and len(timestamps) >= 2 and timestamps.is_monotonic_increasing and irregular == 0
+        ),
     )
     return report
 
 
-def multi_horizon_forecast(df: pd.DataFrame, horizon: int = 24) -> pd.DataFrame:
-    """Produce recursive multi-horizon point and interval forecasts.
+def multi_horizon_forecast(
+    df: pd.DataFrame,
+    horizon: int = 24,
+    *,
+    issue_time: pd.Timestamp | datetime | str | None,
+) -> pd.DataFrame:
+    """Forecast after an explicit issue time using only observations available by then.
 
-    The implementation uses the final observed rows as a transparent baseline.
-    It is intentionally explicit about the recursive nature of future lags.
+    This is a transparent level-reversion heuristic, not a fitted multi-step model.
+    Historical one-step deviations set a descriptive spread band; the band is not
+    a calibrated prediction interval and makes no coverage claim. Rows with
+    malformed or cutoff-incompatible timestamps are excluded from usable history.
     """
-    if horizon < 1 or horizon > 168:
-        raise ValueError("horizon must be between 1 and 168 periods")
-    result = train_forecaster(df)
-    last = float(result.predictions.iloc[-1])
-    recent = df["Appliances"].tail(24)
-    seasonal = float(recent.mean())
-    steps = np.arange(1, horizon + 1)
-    point = last + (seasonal - last) * (1 - np.exp(-steps / 8))
-    residual_scale = max(float(np.abs(result.actual - result.predictions).median()), 1.0)
-    lower = np.maximum(0, point - 1.645 * residual_scale)
-    upper = point + 1.645 * residual_scale
-    future = pd.date_range(df["date"].max() + pd.Timedelta(minutes=10), periods=horizon, freq="10min")
-    return pd.DataFrame({"timestamp": future, "horizon": steps, "forecast_wh": point, "lower_90_wh": lower, "upper_90_wh": upper})
+    try:
+        horizon_value = float(horizon)
+    except (OverflowError, TypeError, ValueError):
+        horizon_value = float("nan")
+    if (
+        isinstance(horizon, (bool, np.bool_))
+        or not np.isfinite(horizon_value)
+        or not horizon_value.is_integer()
+        or not 1 <= horizon_value <= 168
+    ):
+        raise ValueError("horizon must be an integer between 1 and 168 periods")
+    if not {"date", "Appliances"}.issubset(df.columns):
+        raise ValueError("df must contain date and Appliances columns")
+    if issue_time is None:
+        raise ValueError("issue_time is required; pass the last timestamp available at forecast issuance")
+    try:
+        cutoff = pd.Timestamp(issue_time)
+    except (OverflowError, TypeError, ValueError) as exc:
+        raise ValueError("issue_time must be a valid timestamp") from exc
+    if pd.isna(cutoff):
+        raise ValueError("issue_time must be a valid timestamp")
+
+    available_dates = []
+    available_values = []
+    incompatible_timezones = False
+    for raw_timestamp, appliance_value in zip(df["date"], df["Appliances"], strict=True):
+        try:
+            timestamp = pd.Timestamp(raw_timestamp)
+        except (OverflowError, TypeError, ValueError):
+            continue
+        if pd.isna(timestamp):
+            continue
+        try:
+            available_at_issue = timestamp <= cutoff
+        except (TypeError, ValueError):
+            incompatible_timezones = True
+            continue
+        if available_at_issue:
+            available_dates.append(timestamp)
+            available_values.append(appliance_value)
+
+    if not available_dates:
+        if incompatible_timezones:
+            raise ValueError("date and issue_time must use compatible time zones")
+        raise ValueError("No observations are available at or before issue_time")
+    observed = pd.DataFrame({"date": available_dates, "Appliances": available_values}).sort_values("date")
+    if observed.empty:
+        raise ValueError("No observations are available at or before issue_time")
+    if observed["date"].duplicated().any():
+        raise ValueError("Observed timestamps at or before issue_time must be unique")
+    if len(observed) < 2:
+        raise ValueError("At least two observations at or before issue_time are required")
+
+    values = pd.to_numeric(observed["Appliances"], errors="coerce").to_numpy(dtype=float)
+    if not np.isfinite(values).all():
+        raise ValueError("Appliances observations at or before issue_time must be finite numeric values")
+    cadence = observed["date"].diff().dropna().median()
+    if pd.isna(cadence) or cadence <= pd.Timedelta(0):
+        raise ValueError("Could not infer a positive observation cadence before issue_time")
+
+    steps = np.arange(1, int(horizon_value) + 1)
+    recent = values[-min(24, len(values)):]
+    last_observed = float(values[-1])
+    recent_level = float(recent.mean())
+    reversion = 1.0 - np.exp(-steps / 8.0)
+    point = np.maximum(0.0, last_observed + (recent_level - last_observed) * reversion)
+
+    history = pd.Series(values, dtype=float)
+    prior_level = history.shift(1).rolling(window=24, min_periods=1).mean()
+    historical_errors = np.abs(history.iloc[1:].to_numpy() - prior_level.iloc[1:].to_numpy())
+    one_step_spread = max(float(np.quantile(historical_errors, 0.9, method="higher")), 1.0)
+    radius = one_step_spread * np.sqrt(steps)
+    lower = np.maximum(0.0, point - radius)
+    upper = point + radius
+    future = pd.DatetimeIndex(cutoff + cadence * steps, name="timestamp")
+    forecast = pd.DataFrame(
+        {
+            "timestamp": future,
+            "horizon": steps,
+            "forecast_wh": point,
+            "lower_heuristic_wh": lower,
+            "upper_heuristic_wh": upper,
+        }
+    )
+    forecast.attrs["issue_time"] = cutoff.isoformat()
+    forecast.attrs["band_semantics"] = "uncalibrated heuristic spread; no coverage guarantee"
+    return forecast
 
 
 def explain_model(df: pd.DataFrame, top_n: int = 12) -> pd.DataFrame:

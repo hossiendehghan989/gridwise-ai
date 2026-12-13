@@ -6,7 +6,7 @@ GridWise AI studies a two-stage decision problem in which short-horizon electric
 
 This report covers the repository's UCI Appliances Energy Prediction benchmark, a residential dataset from one home. It is a reproducible development testbed, not evidence of performance in factories, grid assets, or other homes. The report evaluates models with chronological holdouts and expanding-window validation, quantifies forecast uncertainty through quantile regression, studies feature contributions through ablation, and formulates scheduling as a linear program.
 
-> **Separate study:** a distinct offline WPuQ 2019 household-grouped evaluation is documented in the [WPuQ report](research/wpuq-2019-seed-sensitivity/outputs/v1/RESULTS.md) and [protocol](research/wpuq-2019-seed-sensitivity/PROTOCOL.md). Its results are not part of this UCI analysis or the static Hugging Face demo.
+> **Separate studies:** the offline WPuQ 2019 household-grouped evaluation is documented in the [WPuQ report](research/wpuq-2019-seed-sensitivity/outputs/v1/RESULTS.md) and [protocol](research/wpuq-2019-seed-sensitivity/PROTOCOL.md). A later [UCI next-record follow-up](research/uci-next-record-v1/README.md) corrects target-row alignment; its results are separate from the historical same-row figures in this report.
 
 ## 1. Research question and contribution
 
@@ -26,19 +26,19 @@ The dataset is appropriate for reproducible development because it contains exog
 
 ## 3. Forecasting formulation
 
-Let \(y_t\) denote appliance demand at time \(t\), \(x_t\) denote contemporaneous measured covariates, and \(h_t\) denote historical information available before time \(t\). The forecasting task is:
+The legacy feature builder pairs the target \(y_t\) with features from the same row. Let \(x_t\) denote contemporaneous measured covariates and \(h_{<t}\) denote prior target history. The implemented task is a same-record estimate:
 
 \[
-\hat{y}_{t+1} = f(x_t, h_t; \theta),
+\hat{y}_{t} = f(x_t, h_{<t}; \theta),
 \]
 
-where \(f\) is a gradient-boosting regression function and \(\theta\) is learned only from observations earlier than the evaluation period.
+where \(f\) is a gradient-boosting regression function and \(\theta\) is learned only from observations earlier than the evaluation period. Because the measured weather and sensor features are contemporaneous with \(y_t\), their availability at a real issuance time is unknown. The legacy benchmark is therefore retrospective same-record prediction, not a verified next-record forecast.
 
-The feature vector includes calendar encodings, environmental measurements, one-period and 24-period lags, and a rolling mean calculated after shifting the target. The shift is important. Without it, the current target could enter the rolling statistic and produce optimistic but invalid estimates.
+The feature vector includes calendar encodings, environmental measurements, one-period and 24-period lags, and a rolling mean calculated after shifting the target. The shift keeps \(y_t\) out of its own lagged features, but it does not make the contemporaneous measured covariates known in advance.
 
 ## 4. Evaluation protocol
 
-The primary split uses the first 80% of valid chronological observations for training and the final 20% for testing. The project also implements expanding-window walk-forward evaluation. In fold \(k\), the model is trained on all observations before the fold's test interval and evaluated only on that future interval:
+The primary split uses the first 80% of valid chronological observations for training and the final 20% for testing. The project also implements expanding-window walk-forward evaluation. These splits preserve chronological order, but the held-out prediction still uses features from the target's same row. They evaluate temporal holdout performance under the legacy information set, not next-record forecast performance. In fold \(k\), the model is trained on observations before the fold's test interval and evaluated on that later interval:
 
 \[
 \mathcal{D}_{train}^{(k)} = \{1, \ldots, t_k\}, \qquad
@@ -49,18 +49,24 @@ This design tests whether performance is stable across time rather than dependen
 
 ## 5. Benchmark interpretation
 
-The point-holdout benchmark currently shows that the previous-reading baseline has the best MAE, while Gradient Boosting has the best RMSE and R². This result is scientifically useful rather than embarrassing. It indicates that the supervised model improves the treatment of larger deviations but does not dominate a highly local persistence baseline on every loss function.
+The historical point-holdout snapshot shows that the previous-reading baseline has the best MAE, while Gradient Boosting has the best RMSE and R². The learned model uses same-row measured covariates while the naive baselines use target history, so these numbers are not a like-for-like deployment-time forecast comparison. Preserve them as historical same-record results, not verified next-step evidence.
 
 At the 10-minute sampling cadence, “same hour yesterday” requires a 144-observation lag (24 × 6). A separate 24-observation feature lag is four hours, not one day.
 
-A responsible deployment decision would therefore depend on the operational loss. If every watt-hour of average absolute error has equal value, persistence may be preferred. If large misses create disproportionate peak or procurement risk, the lower RMSE of Gradient Boosting may be more relevant. The choice should be made with a domain-specific cost function, not by reporting the most favorable metric.
+Operational model selection cannot be inferred from this comparison because the candidates do not share a verified issuance-time information set or next-record target alignment. A future deployment study should predefine the target lead and data-publication latency, compare candidates on common issue times using only information available then, and evaluate a domain-specific cost function.
+
+## 5.1 Separate follow-up: UCI next-record alignment
+
+The historical same-row analysis above remains unchanged. In a separate fixed-configuration follow-up, `Appliances[t+1]` is predicted using measurements and target history through origin row `t`; no measured covariate from the target row is used. Across 3,942 chronological test targets from the same one-home UCI dataset, the GridWise HistGradientBoosting MAE is 41.63 Wh versus 26.53 Wh for persistence. The paired difference `persistence MAE − model MAE` is −15.10 Wh, with a one-day moving-block 95% interval of [−19.54, −11.23] Wh; negative values favor persistence.
+
+This follow-up is not independent-dataset validation. Its time-series interval is for one home, not household-clustered uncertainty, and timestamp timezone, interval boundaries, and real sensor latency remain unresolved. See the [study protocol, code, outputs, and artifact receipts](research/uci-next-record-v1/README.md) and the full [evaluation evidence](EVALUATION_EVIDENCE.md).
 
 ## 6. Uncertainty quantification
 
 The research extension fits lower, median, and upper quantile Gradient Boosting models. For a nominal 80% interval, the lower and upper models target the 0.10 and 0.90 conditional quantiles:
 
 \[
-\hat{q}_{0.10}(x_t) \leq y_{t+1} \leq \hat{q}_{0.90}(x_t).
+\hat{q}_{0.10}(x_t) \leq y_{t} \leq \hat{q}_{0.90}(x_t).
 \]
 
 The interval is evaluated with empirical coverage and mean width. Coverage measures the fraction of observations contained by the interval. Width measures sharpness, with narrower intervals preferred only when coverage remains adequate. These two quantities must be interpreted together because an interval can achieve high coverage by being uninformatively wide.
@@ -162,7 +168,7 @@ The robust formulation is not automatically optimal under every uncertainty mode
 
 ## 15. Multi-horizon forecasting and API boundary
 
-The service exposes a horizon parameter between one and 168 periods. The current extension uses a transparent recursive baseline around the latest observed demand and recent seasonal level, with residual-derived intervals. This is intentionally not presented as a state-of-the-art multi-step model. Its purpose is to establish a clean service boundary and an uncertainty-aware contract that can later be replaced by a direct multi-output model or a probabilistic sequence model.
+The service exposes a horizon parameter between one and 168 periods and requires an issue-time cutoff in the forecasting function. The current extension uses a transparent level-reversion heuristic based only on target observations at or before that cutoff. It emits descriptive heuristic spread bands, not calibrated prediction intervals and not coverage guarantees. A timestamp cutoff does not establish sensor publication latency or data freshness. This is a clean service boundary for later evaluation, not a validated multi-step model.
 
 A defensible production replacement would compare direct and recursive strategies, evaluate horizon-specific error, calibrate intervals independently by horizon, and version the model together with the feature schema.
 

@@ -1,0 +1,696 @@
+{
+  "estimand": "next-record one-step prediction of Appliances Wh on the 10-minute timestamp grid; issue after the origin row's measured covariates and target history are available; not a real-time deployment audit because source interval boundary and clock remain undocumented.",
+  "data_semantics": {
+    "rows": 19735,
+    "start_naive": "2016-01-11 17:00:00",
+    "end_naive": "2016-05-27 18:00:00",
+    "unique_timestamps": 19735,
+    "adjacent_gaps_seconds": {
+      "min": 600.0,
+      "max": 600.0,
+      "unique_count": 1
+    },
+    "naive_timezone": true,
+    "nonfinite_or_missing_target_or_required_covariate_cells": 0,
+    "official_csv_sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+    "official_csv_bytes": 11979363,
+    "target_unit": "Wh per 10-minute dataset record",
+    "timezone_status": "naive; unresolved",
+    "interval_start_end_status": "not documented",
+    "source_missingness": "No required target/covariate nonfinite cells in the loaded local CSV."
+  },
+  "split": {
+    "effective_rows": 19710,
+    "warmup_and_missing_rows_dropped": 25,
+    "train_fraction": 0.8,
+    "test_fraction": 0.2,
+    "n_train": 15768,
+    "n_test": 3942,
+    "train_origin_end": "2016-04-30T08:50:00",
+    "test_origin_start": "2016-04-30T09:00:00",
+    "test_target_start": "2016-04-30T09:10:00",
+    "test_target_end": "2016-05-27T18:00:00",
+    "strictly_chronological": true
+  },
+  "model_results": [
+    {
+      "model": "calendar_ridge",
+      "n": 3942,
+      "mae_wh": 47.664394697272286,
+      "rmse_wh": 84.80750924666431,
+      "bias_prediction_minus_actual_wh": 2.569291342910393,
+      "r2": 0.12144722537662023,
+      "fit_seconds": 0.06427493999945,
+      "predict_seconds": 0.009135400003287941,
+      "feature_count": 8,
+      "seed": 42
+    },
+    {
+      "model": "ridge_full",
+      "n": 3942,
+      "mae_wh": 26.234231124473133,
+      "rmse_wh": 60.96300471368553,
+      "bias_prediction_minus_actual_wh": -2.3795647260452593,
+      "r2": 0.5460249698188862,
+      "fit_seconds": 0.02552917500725016,
+      "predict_seconds": 0.0036225020012352616,
+      "feature_count": 36,
+      "seed": 42
+    },
+    {
+      "model": "random_forest",
+      "n": 3942,
+      "mae_wh": 63.78149904496196,
+      "rmse_wh": 96.84820894269623,
+      "bias_prediction_minus_actual_wh": 49.88628434076493,
+      "r2": -0.14573036948126594,
+      "fit_seconds": 17.15024196601007,
+      "predict_seconds": 0.07928445399738848,
+      "feature_count": 36,
+      "seed": 42
+    },
+    {
+      "model": "extra_trees",
+      "n": 3942,
+      "mae_wh": 38.465518856756304,
+      "rmse_wh": 67.2344380597112,
+      "bias_prediction_minus_actual_wh": 19.780215626585495,
+      "r2": 0.44781729903209955,
+      "fit_seconds": 8.407263922999846,
+      "predict_seconds": 0.10042845597490668,
+      "feature_count": 36,
+      "seed": 42
+    },
+    {
+      "model": "hist_gradient_boosting",
+      "n": 3942,
+      "mae_wh": 41.63101828812855,
+      "rmse_wh": 67.74026452308911,
+      "bias_prediction_minus_actual_wh": 22.461618411352163,
+      "r2": 0.4394775465035947,
+      "fit_seconds": 0.5163750179926865,
+      "predict_seconds": 0.012005066993879154,
+      "feature_count": 36,
+      "seed": 42
+    },
+    {
+      "model": "xgboost",
+      "n": 3942,
+      "mae_wh": 26.226818685662256,
+      "rmse_wh": 60.045792290412145,
+      "bias_prediction_minus_actual_wh": 0.7315604491986217,
+      "r2": 0.559582672629491,
+      "fit_seconds": 1.0375357650045771,
+      "predict_seconds": 0.017809585988288745,
+      "feature_count": 36,
+      "seed": 42
+    },
+    {
+      "model": "lightgbm",
+      "n": 3942,
+      "mae_wh": 23.838232442988172,
+      "rmse_wh": 60.77225217985747,
+      "bias_prediction_minus_actual_wh": -5.363074760638877,
+      "r2": 0.5488614903408124,
+      "fit_seconds": 1.011873712996021,
+      "predict_seconds": 0.02289881999604404,
+      "feature_count": 36,
+      "seed": 42
+    },
+    {
+      "model": "persistence",
+      "n": 3942,
+      "mae_wh": 26.527143581938102,
+      "rmse_wh": 66.23356271585816,
+      "bias_prediction_minus_actual_wh": -0.043125317097919835,
+      "r2": 0.46413490282371983,
+      "fit_seconds": 0.0,
+      "predict_seconds": 0.0,
+      "feature_count": 0,
+      "seed": null
+    },
+    {
+      "model": "previous_24h",
+      "n": 3942,
+      "mae_wh": 53.37645865043125,
+      "rmse_wh": 111.68773512599687,
+      "bias_prediction_minus_actual_wh": -0.9056316590563166,
+      "r2": -0.5237376762962651,
+      "fit_seconds": 0.0,
+      "predict_seconds": 0.0,
+      "feature_count": 0,
+      "seed": null
+    },
+    {
+      "model": "rolling_mean",
+      "n": 3942,
+      "mae_wh": 34.11973617453069,
+      "rmse_wh": 75.12710727928892,
+      "bias_prediction_minus_actual_wh": 0.037206155927617224,
+      "r2": 0.3105661991237273,
+      "fit_seconds": 0.0,
+      "predict_seconds": 0.0,
+      "feature_count": 0,
+      "seed": null
+    }
+  ],
+  "primary_paired_comparison": {
+    "contrast": "persistence MAE minus HistGradientBoosting MAE; positive favors model",
+    "n_test_rows": 3942,
+    "mean_gain_wh": -15.10387470619045,
+    "one_day_block_ci95": {
+      "block_length_rows": 144,
+      "block_length_minutes": 1440,
+      "resamples": 20000,
+      "mean": -15.10387470619045,
+      "ci95_low": -19.536097647973506,
+      "ci95_high": -11.226451343326199
+    },
+    "two_day_block_ci95": {
+      "block_length_rows": 288,
+      "block_length_minutes": 2880,
+      "resamples": 10000,
+      "mean": -15.10387470619045,
+      "ci95_low": -21.18250170383047,
+      "ci95_high": -10.321413986487315
+    },
+    "seven_day_block_ci95": {
+      "block_length_rows": 1008,
+      "block_length_minutes": 10080,
+      "resamples": 5000,
+      "mean": -15.10387470619045,
+      "ci95_low": -22.67574743511658,
+      "ci95_high": -10.523903889667197
+    },
+    "inference_scope": "One household; moving temporal blocks only. The 7-day interval has fewer than four effective blocks and is a stress sensitivity, not a stable inferential estimate."
+  },
+  "uncertainty": "Moving-block time bootstrap only; one household prevents household-clustered inference. 1-day blocks are primary; 2-day sensitivity; 7-day block CI is highly unstable with fewer than four effective test blocks.",
+  "methods": {
+    "features": [
+      "lights",
+      "T1",
+      "RH_1",
+      "T2",
+      "RH_2",
+      "T3",
+      "RH_3",
+      "T4",
+      "RH_4",
+      "T5",
+      "RH_5",
+      "T6",
+      "RH_6",
+      "T7",
+      "RH_7",
+      "T8",
+      "RH_8",
+      "T9",
+      "RH_9",
+      "T_out",
+      "Press_mm_hg",
+      "RH_out",
+      "Windspeed",
+      "Visibility",
+      "Tdewpoint",
+      "target_hour",
+      "target_dow",
+      "target_month",
+      "target_is_weekend",
+      "target_hour_sin",
+      "target_hour_cos",
+      "target_dow_sin",
+      "target_dow_cos",
+      "target_lag_1_wh",
+      "target_lag_24_from_origin_wh",
+      "target_roll_6_from_origin_wh"
+    ],
+    "covariates_from": "origin row t only",
+    "calendar_from": "known scheduled target timestamp t+1",
+    "target": "Appliances[t+1]",
+    "lag1": "Appliances[t]",
+    "lag24": "Appliances[t-24] from origin",
+    "rolling6": "mean Appliances[t-5:t] at origin",
+    "previous_day_baseline": "Appliances[target_row-144]",
+    "hyperparameter_selection": "none on test; fixed configs and predeclared sensitivity variants"
+  },
+  "interval_analysis": {
+    "nominal_marginal_coverage": 0.9,
+    "split": {
+      "fit_fraction": 0.6,
+      "calibration_fraction": 0.2,
+      "test_fraction": 0.2,
+      "n_fit": 11826,
+      "n_calibration": 3942,
+      "n_test": 3942
+    },
+    "calibration": {
+      "method": "chronological split conformal expansion of 5th\u201395th HistGradientBoosting quantile interval using nonconformity max(q05-y, y-q95, 0)",
+      "finite_sample_order_statistic_rank": 3549,
+      "calibration_score_count": 3942,
+      "symmetric_expansion_delta_wh": 0.06173345403650643,
+      "exchangeability_warning": "Contiguous time series violates the usual split-conformal exchangeability premise; this is an empirical time-aware calibration experiment, not a future-coverage guarantee."
+    },
+    "point_metrics_for_q50": {
+      "n": 3942,
+      "mae_wh": 24.345591670146987,
+      "rmse_wh": 61.7008228895233,
+      "bias_prediction_minus_actual_wh": -6.42049290027141,
+      "r2": 0.5349698081029607
+    },
+    "raw_interval": {
+      "coverage": 0.9167935058346017,
+      "mean_width_wh": 146.84723621871436,
+      "median_width_wh": 80.2846197245181,
+      "coverage_ci95_1d_block": {
+        "block_length_rows": 144,
+        "block_length_minutes": 1440,
+        "resamples": 10000,
+        "mean": 0.9167935058346017,
+        "ci95_low": 0.9079147640791476,
+        "ci95_high": 0.928209030948757
+      },
+      "coverage_ci95_7d_block": {
+        "block_length_rows": 1008,
+        "block_length_minutes": 10080,
+        "resamples": 5000,
+        "mean": 0.9167935058346017,
+        "ci95_low": 0.91298833079655,
+        "ci95_high": 0.928209030948757
+      }
+    },
+    "calibrated_interval": {
+      "coverage": 0.9167935058346017,
+      "mean_width_wh": 146.97070312678736,
+      "median_width_wh": 80.4080866325911,
+      "coverage_ci95_1d_block": {
+        "block_length_rows": 144,
+        "block_length_minutes": 1440,
+        "resamples": 10000,
+        "mean": 0.9167935058346017,
+        "ci95_low": 0.9081684424150177,
+        "ci95_high": 0.928462709284627
+      },
+      "coverage_ci95_7d_block": {
+        "block_length_rows": 1008,
+        "block_length_minutes": 10080,
+        "resamples": 5000,
+        "mean": 0.9167935058346017,
+        "ci95_low": 0.91298833079655,
+        "ci95_high": 0.928209030948757
+      }
+    },
+    "pinball_losses": [
+      {
+        "quantile": 0.05,
+        "calibration_pinball_wh": 2.6672388236700644,
+        "test_pinball_wh": 2.404706551968303
+      },
+      {
+        "quantile": 0.5,
+        "calibration_pinball_wh": 13.171077590008363,
+        "test_pinball_wh": 12.172795835073494
+      },
+      {
+        "quantile": 0.95,
+        "calibration_pinball_wh": 7.905247861852941,
+        "test_pinball_wh": 8.015481963402898
+      }
+    ],
+    "coverage_by_7d_test_block": [
+      {
+        "test_block_7d": 1,
+        "n": 1008,
+        "coverage_raw": 0.9087301587301587,
+        "coverage_calibrated": 0.9087301587301587,
+        "mean_width_raw_wh": 137.8320833627901,
+        "mean_width_calibrated_wh": 137.9555502708631
+      },
+      {
+        "test_block_7d": 2,
+        "n": 1008,
+        "coverage_raw": 0.9246031746031746,
+        "coverage_calibrated": 0.9246031746031746,
+        "mean_width_raw_wh": 138.03707043246547,
+        "mean_width_calibrated_wh": 138.16053734053847
+      },
+      {
+        "test_block_7d": 3,
+        "n": 1008,
+        "coverage_raw": 0.9146825396825397,
+        "coverage_calibrated": 0.9146825396825397,
+        "mean_width_raw_wh": 139.4912214260437,
+        "mean_width_calibrated_wh": 139.61468833411672
+      },
+      {
+        "test_block_7d": 4,
+        "n": 918,
+        "coverage_raw": 0.9193899782135077,
+        "coverage_calibrated": 0.9193899782135077,
+        "mean_width_raw_wh": 174.49732783344479,
+        "mean_width_calibrated_wh": 174.6207947415178
+      }
+    ],
+    "household_conditional_coverage": "not estimable: one household",
+    "hour_conditional_coverage": "exploratory only; not a calibrated guarantee"
+  },
+  "scheduling_analysis": {
+    "horizon_intervals": 12,
+    "cadence_minutes": 10,
+    "complete_windows": 328,
+    "window_schedule_rows": 6888,
+    "flexible_energy_budget_wh": 120.0,
+    "per_interval_cap_wh": 30.0,
+    "same_simulated_price_vector_for_all_methods": [
+      0.55,
+      0.55,
+      0.65,
+      0.8,
+      1.0,
+      1.2,
+      1.45,
+      1.5,
+      1.35,
+      1.1,
+      0.8,
+      0.6
+    ],
+    "same_simulated_carbon_index_vector_for_all_methods": [
+      0.9,
+      0.88,
+      0.84,
+      0.8,
+      0.76,
+      0.7,
+      0.66,
+      0.62,
+      0.6,
+      0.65,
+      0.75,
+      0.86
+    ],
+    "objective_weights": {
+      "peak_only": [
+        1.0,
+        0.0,
+        0.0
+      ],
+      "balanced": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "tariff_only": [
+        0.0,
+        1.0,
+        0.0
+      ]
+    },
+    "objective_definition": "0.70 * peak/(training median target) + 0.20 * flexible-load price-index cost/(budget*mean price index) + 0.10 * flexible-load carbon-index cost/(budget*mean carbon index); alternate peak-only and tariff-only weights are sensitivity arms.",
+    "simulation_only": true,
+    "outcomes": "Simulated peak and dimensionless tariff/carbon-index outcomes on one home's UCI Appliances Wh/10-minute series; not whole-home bills, measured tariffs, currency savings, grid emissions, or avoided carbon.",
+    "uncertainty": "One-home time-block resampling only; no household-cluster inference.",
+    "summary_records": [
+      {
+        "objective": "balanced",
+        "forecast_strategy": "calendar_ridge",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 202.5,
+        "mean_peak_reduction_vs_uniform_wh": -7.0426829268292686,
+        "mean_simulated_total_cost_index": 1201.3079268292684,
+        "mean_simulated_flex_cost_index": 90.13719512195122,
+        "mean_simulated_total_carbon_index": 960.390243902439,
+        "mean_simulated_flex_carbon_index": 97.00792682926829,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "balanced",
+        "forecast_strategy": "extra_trees",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 203.8719512195122,
+        "mean_peak_reduction_vs_uniform_wh": -8.414634146341463,
+        "mean_simulated_total_cost_index": 1190.8033536585365,
+        "mean_simulated_flex_cost_index": 79.6326219512195,
+        "mean_simulated_total_carbon_index": 964.0826219512195,
+        "mean_simulated_flex_carbon_index": 100.70030487804877,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "balanced",
+        "forecast_strategy": "hist_gradient_boosting",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 204.66463414634146,
+        "mean_peak_reduction_vs_uniform_wh": -9.207317073170731,
+        "mean_simulated_total_cost_index": 1188.996951219512,
+        "mean_simulated_flex_cost_index": 77.82621951219512,
+        "mean_simulated_total_carbon_index": 964.8152439024391,
+        "mean_simulated_flex_carbon_index": 101.4329268292683,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "balanced",
+        "forecast_strategy": "oracle",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 192.40853658536585,
+        "mean_peak_reduction_vs_uniform_wh": 3.048780487804878,
+        "mean_simulated_total_cost_index": 1196.4283536585365,
+        "mean_simulated_flex_cost_index": 85.2576219512195,
+        "mean_simulated_total_carbon_index": 962.3475609756098,
+        "mean_simulated_flex_carbon_index": 98.96524390243901,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "balanced",
+        "forecast_strategy": "persistence",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 205.51829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -10.060975609756097,
+        "mean_simulated_total_cost_index": 1181.6707317073171,
+        "mean_simulated_flex_cost_index": 70.5,
+        "mean_simulated_total_carbon_index": 967.7823170731707,
+        "mean_simulated_flex_carbon_index": 104.39999999999999,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "balanced",
+        "forecast_strategy": "previous_24h",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 204.54268292682926,
+        "mean_peak_reduction_vs_uniform_wh": -9.085365853658537,
+        "mean_simulated_total_cost_index": 1196.560975609756,
+        "mean_simulated_flex_cost_index": 85.39024390243902,
+        "mean_simulated_total_carbon_index": 962.2003048780488,
+        "mean_simulated_flex_carbon_index": 98.81798780487804,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "balanced",
+        "forecast_strategy": "rolling_mean",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 205.51829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -10.060975609756097,
+        "mean_simulated_total_cost_index": 1181.6707317073171,
+        "mean_simulated_flex_cost_index": 70.5,
+        "mean_simulated_total_carbon_index": 967.7823170731707,
+        "mean_simulated_flex_carbon_index": 104.39999999999999,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "peak_only",
+        "forecast_strategy": "calendar_ridge",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 202.71341463414635,
+        "mean_peak_reduction_vs_uniform_wh": -7.2560975609756095,
+        "mean_simulated_total_cost_index": 1229.7621951219512,
+        "mean_simulated_flex_cost_index": 118.59146341463415,
+        "mean_simulated_total_carbon_index": 953.9969512195122,
+        "mean_simulated_flex_carbon_index": 90.61463414634146,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "peak_only",
+        "forecast_strategy": "extra_trees",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 202.6219512195122,
+        "mean_peak_reduction_vs_uniform_wh": -7.164634146341464,
+        "mean_simulated_total_cost_index": 1208.373475609756,
+        "mean_simulated_flex_cost_index": 97.20274390243902,
+        "mean_simulated_total_carbon_index": 959.7079268292683,
+        "mean_simulated_flex_carbon_index": 96.32560975609756,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "peak_only",
+        "forecast_strategy": "hist_gradient_boosting",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 204.14634146341464,
+        "mean_peak_reduction_vs_uniform_wh": -8.689024390243903,
+        "mean_simulated_total_cost_index": 1204.408536585366,
+        "mean_simulated_flex_cost_index": 93.23780487804878,
+        "mean_simulated_total_carbon_index": 961.1567073170733,
+        "mean_simulated_flex_carbon_index": 97.77439024390245,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "peak_only",
+        "forecast_strategy": "oracle",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 192.3780487804878,
+        "mean_peak_reduction_vs_uniform_wh": 3.0792682926829267,
+        "mean_simulated_total_cost_index": 1209.2652439024391,
+        "mean_simulated_flex_cost_index": 98.09451219512195,
+        "mean_simulated_total_carbon_index": 959.7527439024391,
+        "mean_simulated_flex_carbon_index": 96.3704268292683,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "peak_only",
+        "forecast_strategy": "persistence",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 204.26829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -8.810975609756097,
+        "mean_simulated_total_cost_index": 1187.6707317073171,
+        "mean_simulated_flex_cost_index": 76.5,
+        "mean_simulated_total_carbon_index": 965.9823170731707,
+        "mean_simulated_flex_carbon_index": 102.59999999999998,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "peak_only",
+        "forecast_strategy": "previous_24h",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 204.02439024390245,
+        "mean_peak_reduction_vs_uniform_wh": -8.567073170731707,
+        "mean_simulated_total_cost_index": 1209.9100609756097,
+        "mean_simulated_flex_cost_index": 98.73932926829268,
+        "mean_simulated_total_carbon_index": 959.5295731707317,
+        "mean_simulated_flex_carbon_index": 96.14725609756097,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "peak_only",
+        "forecast_strategy": "rolling_mean",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 204.26829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -8.810975609756097,
+        "mean_simulated_total_cost_index": 1187.6707317073171,
+        "mean_simulated_flex_cost_index": 76.5,
+        "mean_simulated_total_carbon_index": 965.9823170731707,
+        "mean_simulated_flex_carbon_index": 102.59999999999998,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "tariff_only",
+        "forecast_strategy": "calendar_ridge",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 205.51829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -10.060975609756097,
+        "mean_simulated_total_cost_index": 1181.6707317073171,
+        "mean_simulated_flex_cost_index": 70.5,
+        "mean_simulated_total_carbon_index": 967.7823170731707,
+        "mean_simulated_flex_carbon_index": 104.39999999999999,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "tariff_only",
+        "forecast_strategy": "extra_trees",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 205.51829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -10.060975609756097,
+        "mean_simulated_total_cost_index": 1181.6707317073171,
+        "mean_simulated_flex_cost_index": 70.5,
+        "mean_simulated_total_carbon_index": 967.7823170731707,
+        "mean_simulated_flex_carbon_index": 104.39999999999999,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "tariff_only",
+        "forecast_strategy": "hist_gradient_boosting",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 205.51829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -10.060975609756097,
+        "mean_simulated_total_cost_index": 1181.6707317073171,
+        "mean_simulated_flex_cost_index": 70.5,
+        "mean_simulated_total_carbon_index": 967.7823170731707,
+        "mean_simulated_flex_carbon_index": 104.39999999999999,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "tariff_only",
+        "forecast_strategy": "oracle",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 205.51829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -10.060975609756097,
+        "mean_simulated_total_cost_index": 1181.6707317073171,
+        "mean_simulated_flex_cost_index": 70.5,
+        "mean_simulated_total_carbon_index": 967.7823170731707,
+        "mean_simulated_flex_carbon_index": 104.39999999999999,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "tariff_only",
+        "forecast_strategy": "persistence",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 205.51829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -10.060975609756097,
+        "mean_simulated_total_cost_index": 1181.6707317073171,
+        "mean_simulated_flex_cost_index": 70.5,
+        "mean_simulated_total_carbon_index": 967.7823170731707,
+        "mean_simulated_flex_carbon_index": 104.39999999999999,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "tariff_only",
+        "forecast_strategy": "previous_24h",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 205.51829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -10.060975609756097,
+        "mean_simulated_total_cost_index": 1181.6707317073171,
+        "mean_simulated_flex_cost_index": 70.5,
+        "mean_simulated_total_carbon_index": 967.7823170731707,
+        "mean_simulated_flex_carbon_index": 104.39999999999999,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      },
+      {
+        "objective": "tariff_only",
+        "forecast_strategy": "rolling_mean",
+        "windows": 328,
+        "mean_actual_peak_wh_per_10min": 205.51829268292684,
+        "mean_peak_reduction_vs_uniform_wh": -10.060975609756097,
+        "mean_simulated_total_cost_index": 1181.6707317073171,
+        "mean_simulated_flex_cost_index": 70.5,
+        "mean_simulated_total_carbon_index": 967.7823170731707,
+        "mean_simulated_flex_carbon_index": 104.39999999999999,
+        "constraint_violations": 0,
+        "mean_unserved_flex_wh": 0.0
+      }
+    ]
+  },
+  "limits": [
+    "Single household; no generalization inference.",
+    "2016 UCI data already informed prior project work; this is retrospective.",
+    "Timestamp timezone and interval boundary remain unresolved; the target is the next recorded row, not a fully authenticated operational lead time.",
+    "No source missingness exists in the loaded required fields; source-missingness robustness cannot be inferred from row thinning.",
+    "No real tariffs or carbon series were supplied; scheduling results are controlled simulations only.",
+    "Conformal intervals are time-dependent and cannot promise future coverage."
+  ]
+}

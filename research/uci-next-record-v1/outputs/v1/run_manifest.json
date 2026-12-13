@@ -1,0 +1,68 @@
+{
+  "study_id": "mission03-uci-next-record-v1",
+  "created_utc": "2026-12-13T14:41:40.699448+00:00",
+  "input_name": "energydata_complete.csv",
+  "input_sha256": "2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d",
+  "input_bytes": 11979363,
+  "source_page": "https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction",
+  "code_files": [
+    "uci_experiment.py",
+    "run_experiment.py",
+    "audit_artifacts.py",
+    "tests/test_contract.py"
+  ],
+  "runtime": {
+    "python": "3.12.3 (main, Aug 31 2026, 10:18:26) [GCC 13.3.0]",
+    "platform": "Linux-6.18.38+-x86_64-with-glibc2.39",
+    "numpy": "2.4.6",
+    "pandas": "3.0.6",
+    "scikit_learn": "1.9.1"
+  },
+  "protocol": "Chronological next-record target y[t+1] from origin-row measured covariates/history and known target calendar; first 80% effective rows fit, last 20% test; separate 60/20/20 calibration experiment.",
+  "output_files": {
+    "experiment_summary.json": {
+      "bytes": 25412,
+      "sha256": "46f1d1062d46e63cf8f29ea8d576eb6e638a5dcf7677f3813525e5a1719b91d8"
+    },
+    "hyperparameter_sensitivity.csv": {
+      "bytes": 1064,
+      "sha256": "62d73ac42cd1099b760333b9cb65db73fa3ad7c704bfd7835cf47991fa918a03"
+    },
+    "interval_predictions.csv": {
+      "bytes": 553357,
+      "sha256": "0030d6f0f18f4b3e07d14da7b2e257c006fb029cfe757b4b6b966af6e24385e3"
+    },
+    "model_metrics.csv": {
+      "bytes": 1404,
+      "sha256": "f6653e51673fcee9f73036b732b2760c647dee1c78621d33c54d997c809be5e2"
+    },
+    "point_predictions.csv": {
+      "bytes": 801051,
+      "sha256": "c77338da8db434a994de350fb49cdbb461d9c043851ee3f7102aa9244d0a879d"
+    },
+    "scheduling_summary.csv": {
+      "bytes": 3173,
+      "sha256": "269cdb3259cb617ba7f243ac56008ea993fcc84de2b76c0251699fd21622bb5e"
+    },
+    "scheduling_windows.csv": {
+      "bytes": 953556,
+      "sha256": "1d01ca2e8d7975249dfc3b91dc9632abd7932909ff91fc6578c8bef39a6df308"
+    },
+    "seed_sensitivity.csv": {
+      "bytes": 1857,
+      "sha256": "a0a26a930d9b3f709fc434eb7b7ce1b6d7cda2d5d77b007b10db96db31ca2cc7"
+    },
+    "sensitivity_metrics.csv": {
+      "bytes": 1683,
+      "sha256": "e6f7ccfd3386d86f039cd10ad82ade76ee7c69d6ba6939c94aba946e52d20fc5"
+    },
+    "stratified_metrics.csv": {
+      "bytes": 36206,
+      "sha256": "63920c72fc55957ac228188046b4449d54f4cc9a3c3b75172f8e2c74362fb071"
+    },
+    "uncertainty_summary.json": {
+      "bytes": 3780,
+      "sha256": "329e0754dab729bd90c0343a94c17973835add09cc7f15d8c2ec26adcb2a4e3e"
+    }
+  }
+}

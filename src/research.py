@@ -23,18 +23,27 @@ def walk_forward_evaluation(
     folds: int = 4,
     min_train_fraction: float = 0.5,
 ) -> pd.DataFrame:
-    """Evaluate the model on expanding-window, strictly future holdouts."""
+    """Evaluate same-row estimates on expanding windows that cover every future row once.
+
+    Measured features share the target timestamp; this temporal split is not a
+    verified next-record forecasting protocol.
+    """
+    if not isinstance(folds, (int, np.integer)) or isinstance(folds, (bool, np.bool_)) or folds < 1:
+        raise ValueError("folds must be a positive integer")
+    if not np.isfinite(min_train_fraction) or not 0 < min_train_fraction < 1:
+        raise ValueError("min_train_fraction must be finite and strictly between 0 and 1")
     X, y, _ = build_features(df)
     n = len(X)
     first_test = max(int(n * min_train_fraction), 1)
     remaining = n - first_test
-    fold_size = max(1, remaining // folds)
+    if remaining < folds:
+        raise ValueError("folds cannot exceed the number of available future observations")
+    boundaries = np.linspace(first_test, n, folds + 1, dtype=int)
+    dates = pd.to_datetime(df.loc[X.index, "date"]).reset_index(drop=True)
     rows = []
     for fold in range(folds):
-        train_end = first_test + fold * fold_size
-        test_end = min(train_end + fold_size, n)
-        if test_end <= train_end:
-            continue
+        train_end = int(boundaries[fold])
+        test_end = int(boundaries[fold + 1])
         model = HistGradientBoostingRegressor(
             max_iter=300, learning_rate=0.055, max_leaf_nodes=31,
             l2_regularization=0.4, random_state=42,
@@ -46,6 +55,12 @@ def walk_forward_evaluation(
             "fold": fold + 1,
             "train_observations": train_end,
             "test_observations": test_end - train_end,
+            "train_end_position_inclusive": train_end - 1,
+            "test_start_position": train_end,
+            "test_end_position_exclusive": test_end,
+            "train_end_time": dates.iloc[train_end - 1].isoformat(),
+            "test_start_time": dates.iloc[train_end].isoformat(),
+            "test_end_time": dates.iloc[test_end - 1].isoformat(),
             "mae_wh": mean_absolute_error(actual, pred),
             "rmse_wh": mean_squared_error(actual, pred) ** 0.5,
         })

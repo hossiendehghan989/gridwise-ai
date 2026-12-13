@@ -5,7 +5,7 @@ from src.advanced import annualized_roi, economic_summary, retraining_decision, 
 
 
 def test_data_quality_report_passes_for_clean_data():
-    df = pd.DataFrame({"date": pd.date_range("2024-01-01", periods=3, freq="h"), "Appliances": [1, 2, 3]})
+    df = pd.DataFrame({"date": pd.date_range("2024-01-01", periods=3, freq="10min"), "Appliances": [1, 2, 3]})
     report = validate_dataset(df)
     assert report.passed
     assert report.duplicate_timestamps == 0
