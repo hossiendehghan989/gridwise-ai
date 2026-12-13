@@ -9,6 +9,10 @@ from src.energy_optimizer import benchmark_models, load_dataset, optimize_schedu
 st.set_page_config(page_title="GridWise AI | Energy Intelligence", page_icon="⚡", layout="wide")
 st.title("GridWise AI")
 st.caption("Forecasting, benchmarking, and constrained scheduling for smarter energy operations")
+st.info(
+    "Retrospective same-row benchmark: each learned estimate uses measured covariates from the target timestamp. "
+    "This is not a next-record or real-time forecast; the schedule below is an illustrative scenario."
+)
 
 path = Path("data/energydata_complete.csv")
 if not path.exists():
@@ -20,7 +24,7 @@ with st.spinner("Training models on the chronological holdout..."):
     benchmark, result = benchmark_models(df)
 
 m1, m2, m3, m4 = st.columns(4)
-m1.metric("Best model", benchmark.iloc[0]["model"])
+m1.metric("Scored estimator", "Gradient Boosting")
 m2.metric("MAE", f"{result.metrics['mae_wh']:.1f} Wh")
 m3.metric("RMSE", f"{result.metrics['rmse_wh']:.1f} Wh")
 m4.metric("R²", f"{result.metrics['r2']:.2f}")
@@ -31,9 +35,12 @@ st.dataframe(
     use_container_width=True,
     hide_index=True,
 )
-st.caption("All models are evaluated on the same chronological out-of-sample holdout.")
+st.caption(
+    "All methods use the same chronological target holdout, but not the same information set. "
+    "Learned-method covariates share the target timestamp; scores are historical diagnostics, not deployment forecasts."
+)
 
-st.subheader("Out-of-sample demand forecast")
+st.subheader("Retrospective same-row estimates (not a forecast)")
 plot_df = pd.DataFrame({"actual": result.actual, "forecast": result.predictions}).tail(500)
 st.line_chart(plot_df)
 
@@ -63,4 +70,7 @@ ax.set_xticks(list(periods))
 ax.grid(alpha=0.2)
 ax.legend(ncol=3, frameon=False)
 st.pyplot(fig)
-st.caption("The optimizer preserves the flexible-energy budget while considering peak demand, illustrative price, and carbon signals.")
+st.caption(
+    "The reference profile is taken from historical same-row holdout estimates, not future demand. "
+    "The optimizer preserves the flexible-energy budget while considering illustrative price and carbon signals; this is not a control instruction."
+)

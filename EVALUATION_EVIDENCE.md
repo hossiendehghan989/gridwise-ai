@@ -1,24 +1,47 @@
 # GridWise AI: Evaluation Evidence and Claim Boundaries
 
-> **Public evidence summary.** This page consolidates results from completed analyses; publishing this summary does not execute a model fit. Run-level QA records, manifests, raw sensor records, and prediction rows are not included here.
+> **Evidence summary for the local review candidate.** This page reports completed analyses; it does not execute a model fit. The UCI next-record code, run manifest, per-row predictions, outputs, and artifact receipts are included under `research/uci-next-record-v1/`. The source CSV itself is not included.
 
 ## Release status
 
-This evidence page is a separate research summary; it does not change the static demo or its underlying UCI snapshot. The Hugging Face Space remains a browser-based UCI demonstration, while the WPuQ and IDEAL findings below come from separate offline studies. The demo does not train models or run these external-validation evaluations.
+This document belongs to a local review candidate. Its paired Hugging Face Space candidate uses the schema-3 next-record bundle and retains the old same-row JSON separately; the currently published Space remains unchanged until approval. The demo is static and does not train models or run the separate WPuQ and IDEAL evaluations below.
 
 ## Evidence at a glance
 
 | Evidence | What is available | Appropriate interpretation |
 |---|---|---|
-| UCI Appliances Energy Prediction | A metrics snapshot and project documentation; the separate captured UCI run manifest is unavailable in the reviewed materials. | One-home chronological reference benchmark. Useful for describing the prototype’s measured result on this dataset; not evidence of stable cross-home or cross-season performance. |
+| UCI Appliances Energy Prediction | Two explicitly separated records: the preserved historical same-row metric snapshot, plus a fixed next-record run with a local manifest, row-level predictions, ten fixed configurations, and a one-day moving-block paired interval. | The new study aligns `y[t+1]` to features through origin row `t`, but is still one-home temporal evidence on the same UCI dataset. Timestamp semantics and real sensor latency are unresolved; this is not independent-dataset validation. Legacy same-row scores remain retrospective estimates. |
 | WPuQ 2019 within-home | Summary metrics from a completed chronological evaluation; per-home outputs and run-level files are not included in this public summary. | Completed evaluation on known homes. It is **not** an unseen-home or cold-start test. |
 | WPuQ 2019 household-held-out | A clean-source five-fold rerun and a separate paired, fold-stratified household bootstrap with Bonferroni-adjusted intervals for four primary contrasts; run-level files are not included here. | The intervals are conditional on the five already-fit fold models and fixed fold assignment. This is one German dataset/year, with observed history available for held-out homes; it is not a zero-history cold-start or independent-dataset validation. |
 | Separate IDEAL transfer evidence | Six WPuQ-frozen models were evaluated prediction-only on 32 explicitly labelled IDEAL mains channels in homes around Edinburgh, using 254,132 common home–timestamp rows; see the section below for metrics and limits. The dataset is described by the [University of Edinburgh](https://datashare.ed.ac.uk/handle/10283/3647). | All six beat both baselines under Bonferroni-adjusted paired household-bootstrap intervals. This is one-way Germany-to-UK transfer to one target dataset, not broad population or deployment proof, and not validation of the separate two-seed WPuQ refit sensitivity. |
 | StoreNet (Ireland) | **Unscored — evaluation paused before model scoring; no predictions, metrics, or performance claims.** | Timestamp clock/timezone, DST, interval boundary, and target power-value/aggregation semantics remain unresolved. See the [public StoreNet data paper](https://doi.org/10.1038/s41597-024-03454-2); no local pause-review files are included here. |
 
-## UCI: one-home chronological benchmark
+## UCI: next-record one-home temporal holdout
+
+The [UCI Appliances Energy Prediction dataset](https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction) contains 19,735 ten-minute readings from one Belgian home. After causal lag construction, the study has 19,710 effective origins: 15,768 training rows and a final chronological test of 3,942 next-record targets (`Appliances[t+1]`). Measured weather, sensors, lights, and target history come from origin row `t`; target-calendar features refer to the scheduled next record. No measured covariate from row `t+1` is used. The target is Wh per ten-minute dataset record; naive source timestamps make timezone and interval-boundary meaning unresolved.
+
+| Fixed configuration | MAE (Wh) | RMSE (Wh) | Bias (Wh) | R² |
+|---|---:|---:|---:|---:|
+| GridWise HistGradientBoosting | 41.63 | 67.74 | +22.46 | 0.439 |
+| Persistence (`y[t]`) | 26.53 | 66.23 | −0.04 | 0.464 |
+| Full-feature Ridge | 26.23 | 60.96 | −2.38 | 0.546 |
+| Calendar-only Ridge | 47.66 | 84.81 | +2.57 | 0.121 |
+| Random Forest | 63.78 | 96.85 | +49.89 | −0.146 |
+| Extra Trees | 38.47 | 67.23 | +19.78 | 0.448 |
+| XGBoost | 26.23 | 60.05 | +0.73 | 0.560 |
+| LightGBM | 23.84 | 60.77 | −5.36 | 0.549 |
+| Previous-day baseline | 53.38 | 111.69 | −0.91 | −0.524 |
+| Rolling-mean baseline | 34.12 | 75.13 | +0.04 | 0.311 |
+
+The primary predeclared comparison is fixed GridWise HistGradientBoosting versus persistence: `persistence MAE − model MAE = −15.10 Wh`, with a **one-day moving-block 95% interval [−19.54, −11.23] Wh** from 20,000 resamples of 144-record blocks. Negative values favor persistence. The interval captures temporal resampling variation for one home only; it is neither household-clustered uncertainty nor a prediction interval. Ten configurations are descriptive diagnostics, not a winner-selection procedure.
+
+The test uses the same one-home dataset already used by the project, so it is not independent-dataset validation. Real sensor publication latency and forecast-vintage availability are unverified. The local CSV fingerprint is `2820bf712ad0275cb18b85a05250926100d8e65ebb9f4d2d016ca91ea152a25d` for 11,979,363 bytes; it establishes local byte identity only, not an institutionally published UCI checksum. The [study package](research/uci-next-record-v1/README.md) contains code, protocol, manifest, metrics, prediction rows, and artifact-consistency receipts.
+
+## UCI: preserved historical same-row regression snapshot
 
 The [UCI Appliances Energy Prediction dataset](https://archive.ics.uci.edu/dataset/374/appliances+energy+prediction) contains 19,735 ten-minute readings from one residential building in Belgium. After 24 warm-up rows are dropped for lag features, 19,711 rows remain: 15,768 for training and 3,943 later observations for one shared chronological holdout. The target is Wh per ten-minute interval. The public project [README](https://github.com/hossiendehghan989/gridwise-ai/blob/main/README.md) and [research report](https://github.com/hossiendehghan989/gridwise-ai/blob/main/RESEARCH_REPORT.md) describe the benchmark. Run-specific data manifests and QA files are not included here.
+
+**Interpretation.** The legacy feature builder pairs each target with features from the same timestamp, including contemporaneous measured weather and indoor sensors whose availability at an operational issue time is unknown. The chronological split holds out later timestamps, but does not make this a next-record forecast. The historical metrics below are retained unchanged as same-record evidence; they are not a verified forecast result.
 
 | Method | MAE (Wh) | RMSE (Wh) | R² | MAPE |
 |---|---:|---:|---:|---:|
@@ -29,9 +52,9 @@ The [UCI Appliances Energy Prediction dataset](https://archive.ics.uci.edu/datas
 | Naive: same time previous day | 53.4 | 111.7 | -0.524 | 51.0% |
 | Random Forest | 63.1 | 96.1 | -0.126 | 69.8% |
 
-All six methods are evaluated on the same holdout, and no method leads on every metric: persistence has lower MAE and MAPE, while Gradient Boosting has lower RMSE and higher R². The “same time previous day” baseline uses 144 rows at ten-minute cadence; the separate `appliances_lag_24_periods` model feature is only 24 rows, or four hours. These details are described in the public [research report](https://github.com/hossiendehghan989/gridwise-ai/blob/main/RESEARCH_REPORT.md).
+All six methods use the same chronological target holdout, but their information sets differ: learned models use same-row measured covariates while baselines use target history. This is not a controlled deployment-time forecast comparison. The “same time previous day” baseline uses 144 rows at ten-minute cadence; the separate `appliances_lag_24_periods` model feature is only 24 rows, or four hours. These details are described in the public [research report](https://github.com/hossiendehghan989/gridwise-ai/blob/main/RESEARCH_REPORT.md).
 
-**Provenance boundary.** The local snapshot was generated at `2026-12-03T02:51:45Z`. A separate captured UCI run manifest is unavailable in the reviewed materials. The snapshot itself does not record a Git commit, tree, or dirty-worktree state; accordingly, this summary does not claim a clean-commit release reproduction. Run-specific provenance files are not published here.
+**Legacy provenance boundary.** The historical same-row snapshot was generated at `2026-12-03T02:51:45Z` and does not record its Git commit or tree; this summary therefore does not claim clean-commit release reproduction for those old metrics. Its provenance limits are separate from the new next-record study's run manifest and artifact receipts.
 
 ## WPuQ 2019: within-home temporal evaluation
 
@@ -164,4 +187,3 @@ This page is an evidence summary, not a reproducibility package. The exact run m
 - [IDEAL dataset record at Edinburgh DataShare](https://datashare.ed.ac.uk/handle/10283/3647) · [dataset paper](https://doi.org/10.1038/s41597-021-00921-y)
 - [StoreNet dataset collection](https://doi.org/10.6084/m9.figshare.c.6829134.v1) · [dataset paper](https://doi.org/10.1038/s41597-024-03454-2)
 - [Live Hugging Face Space](https://huggingface.co/spaces/hossien1381/gridwise-ai) · [GitHub source repository](https://github.com/hossiendehghan989/gridwise-ai)
-

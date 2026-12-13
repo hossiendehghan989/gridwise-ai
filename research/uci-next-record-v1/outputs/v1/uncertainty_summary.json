@@ -1,0 +1,120 @@
+{
+  "nominal_marginal_coverage": 0.9,
+  "split": {
+    "fit_fraction": 0.6,
+    "calibration_fraction": 0.2,
+    "test_fraction": 0.2,
+    "n_fit": 11826,
+    "n_calibration": 3942,
+    "n_test": 3942
+  },
+  "calibration": {
+    "method": "chronological split conformal expansion of 5th\u201395th HistGradientBoosting quantile interval using nonconformity max(q05-y, y-q95, 0)",
+    "finite_sample_order_statistic_rank": 3549,
+    "calibration_score_count": 3942,
+    "symmetric_expansion_delta_wh": 0.06173345403650643,
+    "exchangeability_warning": "Contiguous time series violates the usual split-conformal exchangeability premise; this is an empirical time-aware calibration experiment, not a future-coverage guarantee."
+  },
+  "point_metrics_for_q50": {
+    "n": 3942,
+    "mae_wh": 24.345591670146987,
+    "rmse_wh": 61.7008228895233,
+    "bias_prediction_minus_actual_wh": -6.42049290027141,
+    "r2": 0.5349698081029607
+  },
+  "raw_interval": {
+    "coverage": 0.9167935058346017,
+    "mean_width_wh": 146.84723621871436,
+    "median_width_wh": 80.2846197245181,
+    "coverage_ci95_1d_block": {
+      "block_length_rows": 144,
+      "block_length_minutes": 1440,
+      "resamples": 10000,
+      "mean": 0.9167935058346017,
+      "ci95_low": 0.9079147640791476,
+      "ci95_high": 0.928209030948757
+    },
+    "coverage_ci95_7d_block": {
+      "block_length_rows": 1008,
+      "block_length_minutes": 10080,
+      "resamples": 5000,
+      "mean": 0.9167935058346017,
+      "ci95_low": 0.91298833079655,
+      "ci95_high": 0.928209030948757
+    }
+  },
+  "calibrated_interval": {
+    "coverage": 0.9167935058346017,
+    "mean_width_wh": 146.97070312678736,
+    "median_width_wh": 80.4080866325911,
+    "coverage_ci95_1d_block": {
+      "block_length_rows": 144,
+      "block_length_minutes": 1440,
+      "resamples": 10000,
+      "mean": 0.9167935058346017,
+      "ci95_low": 0.9081684424150177,
+      "ci95_high": 0.928462709284627
+    },
+    "coverage_ci95_7d_block": {
+      "block_length_rows": 1008,
+      "block_length_minutes": 10080,
+      "resamples": 5000,
+      "mean": 0.9167935058346017,
+      "ci95_low": 0.91298833079655,
+      "ci95_high": 0.928209030948757
+    }
+  },
+  "pinball_losses": [
+    {
+      "quantile": 0.05,
+      "calibration_pinball_wh": 2.6672388236700644,
+      "test_pinball_wh": 2.404706551968303
+    },
+    {
+      "quantile": 0.5,
+      "calibration_pinball_wh": 13.171077590008363,
+      "test_pinball_wh": 12.172795835073494
+    },
+    {
+      "quantile": 0.95,
+      "calibration_pinball_wh": 7.905247861852941,
+      "test_pinball_wh": 8.015481963402898
+    }
+  ],
+  "coverage_by_7d_test_block": [
+    {
+      "test_block_7d": 1,
+      "n": 1008,
+      "coverage_raw": 0.9087301587301587,
+      "coverage_calibrated": 0.9087301587301587,
+      "mean_width_raw_wh": 137.8320833627901,
+      "mean_width_calibrated_wh": 137.9555502708631
+    },
+    {
+      "test_block_7d": 2,
+      "n": 1008,
+      "coverage_raw": 0.9246031746031746,
+      "coverage_calibrated": 0.9246031746031746,
+      "mean_width_raw_wh": 138.03707043246547,
+      "mean_width_calibrated_wh": 138.16053734053847
+    },
+    {
+      "test_block_7d": 3,
+      "n": 1008,
+      "coverage_raw": 0.9146825396825397,
+      "coverage_calibrated": 0.9146825396825397,
+      "mean_width_raw_wh": 139.4912214260437,
+      "mean_width_calibrated_wh": 139.61468833411672
+    },
+    {
+      "test_block_7d": 4,
+      "n": 918,
+      "coverage_raw": 0.9193899782135077,
+      "coverage_calibrated": 0.9193899782135077,
+      "mean_width_raw_wh": 174.49732783344479,
+      "mean_width_calibrated_wh": 174.6207947415178
+    }
+  ],
+  "household_conditional_coverage": "not estimable: one household",
+  "hour_conditional_coverage": "exploratory only; not a calibrated guarantee"
+}
